@@ -1,9 +1,4 @@
-let editorInstances = {};
-
-export const actions = {
-  setEditorInstances: (instances) => {
-    editorInstances = instances;
-  },
+export const createActions = (editorInstances) => ({
   resultButtonClick: () => {
     const resultEditor = editorInstances.result;
     if (!resultEditor) {
@@ -12,6 +7,6 @@ export const actions = {
     }
     console.log(resultEditor.getValue());
   }
-};
+});
 
-export default actions;
+export default createActions;
