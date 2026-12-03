@@ -296,11 +296,19 @@ var e = {
 				type: "single",
 				key: "buildMenuCards"
 			}]
+		},
+		bs5: {
+			baseFromSpec: "headerBase",
+			instructions: ["buildHeaderNavItems"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildHeaderNavItems"
+			}]
 		}
 	}
 }, t = {
 	name: "declarative-definitions",
-	version: "1.6.1"
+	version: "1.7.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
