@@ -27,24 +27,22 @@
             <div class="col">
                 <div class="editor-card">
                     <div class="editor-heading">
-                        <span>definitions</span>
-                        <span class="text-secondary small">definitions</span>
-                    </div>
-                    <div class="row g-2 align-items-center">
-                        <div class="col-auto">
-                            <label for="inputPassword6" class="col-form-label">mainKey</label>
+                        <div>
+                            <span>Definitions</span>
+                            <span class="editor-subtitle">Choose a main key to inspect</span>
                         </div>
-                        <div class="col-auto">
-                            <input type="select" id="inputPassword6" class="form-control"
-                                aria-describedby="passwordHelpInline">
-                        </div>
+                        <span class="editor-badge">JSON</span>
                     </div>
-                    <div class="row">
-                        <div class="col">
-                            <div id="definitionsEditor" class="editor-host" aria-label="Columns JSON editor"></div>
+                    <div class="editor-controls">
+                        <label for="mainKeySelect">Main key</label>
+                        <div id="mainKeySelectContainerId">
+                            <select id="mainKeySelect" class="form-select" aria-label="Choose a main definition key">
+                                <option value="">Choose a key…</option>
+                            </select>
                         </div>
                     </div>
-
+                    <div id="definitionsEditor" class="editor-host definitions-editor-host"
+                        aria-label="Definitions JSON editor"></div>
                 </div>
             </div>
             <div class="col">
@@ -88,6 +86,9 @@
         };
     </script>
     <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+
+    <script type="module"
+        src="https://keshavsoft.github.io/json-renderers-build-from-instructions/dist/v3/min.js"></script>
 
     <script type="module" src="https://keshavsoft.github.io/dom-primitive-bindings/dist/v9/min.js"></script>
     <script type="module" src="./js/index.js"></script>
