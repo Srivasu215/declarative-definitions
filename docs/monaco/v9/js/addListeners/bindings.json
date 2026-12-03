@@ -1,0 +1,8 @@
+[
+  {
+    "event": "click",
+    "selector": "#resultButtonId",
+    "action": "resultButtonClick"
+  }
+]
+

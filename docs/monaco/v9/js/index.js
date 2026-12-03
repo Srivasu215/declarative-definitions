@@ -1,16 +1,14 @@
-import leftEditor from './left/index.js';
-import rightEditor from './right/index.js';
-import resultEditor from './result/index.js';
+import editors from './editors/index.js';
+import './addListeners/index.js';
 
 const start = async () => {
     try {
-        leftEditor().then();
-        rightEditor().then();
-        resultEditor().then();
+        addListeners();
+        editors().then();
     } catch (error) {
         status.textContent = `Unable to initialize Monaco: ${error.message}`;
         console.error(error);
-    }
+    };
 };
 
 start();

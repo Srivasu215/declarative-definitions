@@ -1,8 +1,8 @@
-import MonacoEditor from '../../monaco/MonacoEditor.js';
-import definitions from '../../data/menu.json' with {type: 'json'};
+import MonacoEditor from '../../../monaco/MonacoEditor.js';
+import definitions from '../../../data/menu.json' with {type: 'json'};
 
 const columnsEditor = new MonacoEditor({
-    elementId: 'resultEditor',
+    elementId: 'dataEditor',
     language: 'json',
     value: JSON.stringify(definitions, null, 4)
 });
