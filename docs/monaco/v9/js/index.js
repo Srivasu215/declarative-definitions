@@ -1,12 +1,19 @@
 import editors from './editors/index.js';
-import './addListeners/index.js';
+import addListeners from './addListeners/index.js';
+
+let editorInstances = {};
 
 const start = async () => {
     try {
         addListeners();
-        editors().then();
+        editorInstances = await editors();
+        console.log("editorInstances : ", editorInstances);
+
     } catch (error) {
-        status.textContent = `Unable to initialize Monaco: ${error.message}`;
+        const statusElement = document.getElementById('status');
+        if (statusElement) {
+            statusElement.textContent = `Unable to initialize Monaco: ${error.message}`;
+        }
         console.error(error);
     };
 };

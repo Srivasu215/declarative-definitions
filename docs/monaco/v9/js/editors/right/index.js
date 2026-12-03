@@ -8,14 +8,7 @@ const columnsEditor = new MonacoEditor({
 });
 
 const startFunc = async () => {
-    try {
-        await Promise.all([
-            columnsEditor.initialize()
-        ]);
-    } catch (error) {
-        status.textContent = `Unable to initialize Monaco: ${error.message}`;
-        console.error(error);
-    };
+    return columnsEditor.initialize();
 };
 
 export default startFunc;
