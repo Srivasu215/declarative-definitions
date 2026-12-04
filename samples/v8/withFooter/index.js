@@ -4,21 +4,18 @@ import data from "./data.json" with { type: "json" };
 import spec from "https://keshavsoft.github.io/declarative-spec/json/v4/spec.json" with { type: "json" };
 import definitions from "https://keshavsoft.github.io/declarative-definitions/json/v8/definitions.json" with { type: "json" };
 
-import "../../../../docs/dist/v17/min.js";
+// import "../../../../docs/dist/v17/min.js";
 
 const targetHtmlId = "dom-render-container";
 
 const start = () => {
     try {
         const localBase = structuredClone(spec?.tableWithFooter);
+        const instructions = definitions?.table?.simple["instructions-type"];
+        console.log("instructions : ", instructions);
 
         const result = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
-            instructions: [
-                { type: "single", key: "buildColgroup" },
-                { type: "single", key: "buildHeader" },
-                { type: "single", key: "buildBody" },
-                { type: "single", key: "buildFooter" }
-            ],
+            instructions,
             base: localBase,
             data: { columns, data },
             showLog: true
