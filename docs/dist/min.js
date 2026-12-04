@@ -125,7 +125,7 @@ var e = {
 				},
 				{
 					type: "single",
-					key: "set-search"
+					key: "options-search"
 				},
 				{
 					type: "single",
@@ -156,30 +156,62 @@ var e = {
 					key: "options-show-edit-button"
 				}
 			]
+		},
+		simpleWithSearch: {
+			baseFromSpec: "tableSimple",
+			instructions: [
+				"buildColgroup",
+				"buildHeader",
+				"buildBody"
+			],
+			"instructions-type": [
+				{
+					type: "single",
+					key: "buildColgroup"
+				},
+				{
+					type: "single",
+					key: "buildHeader"
+				},
+				{
+					type: "single",
+					key: "buildBody"
+				},
+				{
+					type: "single",
+					key: "options-search"
+				},
+				{
+					type: "single",
+					key: "options-search-showLabel"
+				}
+			]
 		}
 	},
-	select: { simple: {
-		baseFromSpec: "selectBase",
-		instructions: ["buildSelectWithOptions"],
-		"instructions-type": [{
-			type: "single",
-			key: "buildSelectWithOptions"
-		}]
-	} },
+	select: {
+		simple: {
+			baseFromSpec: "selectBase",
+			instructions: ["buildSelectWithOptions"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildSelectWithOptions"
+			}]
+		},
+		optionsOnly: {
+			baseFromSpec: "selectOptionsOnlyBase",
+			instructions: ["buildSelectOptionsOnly"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildSelectOptionsOnly"
+			}]
+		}
+	},
 	dataList: { simple: {
 		baseFromSpec: "dataListSimple",
 		instructions: ["buildDataListWithOptions"],
 		"instructions-type": [{
 			type: "single",
 			key: "buildDataListWithOptions"
-		}]
-	} },
-	selectOptionsOnly: { simple: {
-		baseFromSpec: "selectOptionsOnlyBase",
-		instructions: ["buildOptionsArray"],
-		"instructions-type": [{
-			type: "single",
-			key: "buildOptionsArray"
 		}]
 	} },
 	searchInput: { simple: {
@@ -308,7 +340,7 @@ var e = {
 	}
 }, t = {
 	name: "declarative-definitions",
-	version: "1.7.1"
+	version: "1.8.0"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,

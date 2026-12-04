@@ -135,7 +135,7 @@
         },
         {
           "type": "single",
-          "key": "set-search"
+          "key": "options-search"
         },
         {
           "type": "single",
@@ -164,6 +164,36 @@
         {
           "type": "multi",
           "key": "options-show-edit-button"
+        }
+      ]
+    },
+    "simpleWithSearch": {
+      "baseFromSpec": "tableSimple",
+      "instructions": [
+        "buildColgroup",
+        "buildHeader",
+        "buildBody"
+      ],
+      "instructions-type": [
+        {
+          "type": "single",
+          "key": "buildColgroup"
+        },
+        {
+          "type": "single",
+          "key": "buildHeader"
+        },
+        {
+          "type": "single",
+          "key": "buildBody"
+        },
+        {
+          "type": "single",
+          "key": "options-search"
+        },
+        {
+          "type": "single",
+          "key": "options-search-showLabel"
         }
       ]
     }
