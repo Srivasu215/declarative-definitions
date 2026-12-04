@@ -202,7 +202,7 @@ var e = {
 			instructions: ["buildSelectOptionsOnly"],
 			"instructions-type": [{
 				type: "single",
-				key: "buildSelectOptionsOnly"
+				key: "buildSelectOptions"
 			}]
 		}
 	},
