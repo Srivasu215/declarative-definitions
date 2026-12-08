@@ -1,1 +1,94 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Definition Library</title><link rel="stylesheet" href="./story.css"></head><body><header class="top"><div class="topin"><a class="brand" href="./index.html">KeshavSoft <span>/ definitions</span></a><nav class="toplinks"><a href="./04-reading-a-definition.html">Previous</a><a href="./monaco/v1/index.html">Open studio ↗</a></nav></div></header><main class="wrap"><div class="eyebrow">Chapter 05 · The current V1 collection</div><h1>One library. <span class="highlight">Many control families.</span></h1><p class="lead">Here is the shape of the actual V1 definitions file: ten top-level control families, each with one or more named variations.</p><section class="panel"><div class="eyebrow">Control families and their variations</div><div class="grid"><div class="tile"><h3>table</h3><span class="tag">headerOnly</span><span class="tag">simple</span><span class="tag">withFooter</span><span class="tag">bodyOnly</span></div><div class="tile"><h3>select</h3><span class="tag">simple</span></div><div class="tile"><h3>dataList</h3><span class="tag">simple</span></div><div class="tile"><h3>selectOptionsOnly</h3><span class="tag">simple</span></div><div class="tile"><h3>searchInput</h3><span class="tag">simple</span></div><div class="tile"><h3>form</h3><span class="tag">simple</span></div><div class="tile"><h3>accordion</h3><span class="tag">simple</span><span class="tag">flush</span></div><div class="tile"><h3>card</h3><span class="tag">simple</span><span class="tag">withHeader</span><span class="tag">withFooter</span><span class="tag">imageTop</span></div><div class="tile"><h3>list</h3><span class="tag">simple</span><span class="tag">group</span><span class="tag">ordered</span></div><div class="tile"><h3>menu</h3><span class="tag">simple</span><span class="tag">cards</span></div></div></section><section class="panel"><h2>What should stay in your mind?</h2><p>The list may grow. New control families may appear. Existing families may gain new variations.</p><p>But the reading pattern remains familiar:</p><div class="flow"><div class="step"><b>Control</b><span class="muted small">The family</span></div><div class="arrow">→</div><div class="step"><b>Variation</b><span class="muted small">The chosen form</span></div><div class="arrow">→</div><div class="step"><b>Contract</b><span class="muted small">The shared three-key shape</span></div></div><p>That consistency is the heart of declarative-definitions.</p><div class="actions"><a class="btn" href="./monaco/v1/index.html">Explore V1 definitions →</a><a class="btn secondary" href="./index.html">Read the story again</a></div></section><div class="chapter"><a href="./04-reading-a-definition.html">← Previous: Read the JSON</a><a href="./index.html">Back to story home ↑</a></div></main><footer class="footer">declarative-definitions · V1 · KeshavSoft</footer></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Definition Library</title>
+    <link rel="stylesheet" href="./story.css">
+</head>
+
+<body>
+    <header class="top">
+        <div class="topin"><a class="brand" href="./index.html">KeshavSoft <span>/ definitions</span></a>
+            <nav class="toplinks"><a href="./04-reading-a-definition.html">Previous</a><a
+                    href="./monaco/v12/index.html">Open studio ↗</a><a class="icon-link"
+                    href="https://github.com/keshavsoft/declarative-definitions" target="_blank"
+                    rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub"><svg width="18" height="18"
+                        viewBox="0 0 16 16" fill="#181717" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                    </svg></a><a class="icon-link" href="https://www.npmjs.com/package/declarative-definitions"
+                    target="_blank" rel="noopener noreferrer" aria-label="npm package" title="npm"><svg width="36"
+                        height="14" viewBox="0 0 18 7" aria-hidden="true">
+                        <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z" />
+                        <path fill="#fff"
+                            d="M1 5h2V2h1v3h1V1H1v4zm5-4v5h2V5h2V1H6zm3 3H8V2h1v2zM11 1v4h2V2h1v3h1V2h1v3h1V1h-6z" />
+                    </svg></a></nav>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="eyebrow">Chapter 05 · The current V1 collection</div>
+        <h1>One library. <span class="highlight">Many control families.</span></h1>
+        <p class="lead">Here is the shape of the actual V1 definitions file: ten top-level control families, each with
+            one or more named variations.</p>
+        <section class="panel">
+            <div class="eyebrow">Control families and their variations</div>
+            <div class="grid">
+                <div class="tile">
+                    <h3>table</h3><span class="tag">headerOnly</span><span class="tag">simple</span><span
+                        class="tag">withFooter</span><span class="tag">bodyOnly</span>
+                </div>
+                <div class="tile">
+                    <h3>select</h3><span class="tag">simple</span>
+                </div>
+                <div class="tile">
+                    <h3>dataList</h3><span class="tag">simple</span>
+                </div>
+                <div class="tile">
+                    <h3>selectOptionsOnly</h3><span class="tag">simple</span>
+                </div>
+                <div class="tile">
+                    <h3>searchInput</h3><span class="tag">simple</span>
+                </div>
+                <div class="tile">
+                    <h3>form</h3><span class="tag">simple</span>
+                </div>
+                <div class="tile">
+                    <h3>accordion</h3><span class="tag">simple</span><span class="tag">flush</span>
+                </div>
+                <div class="tile">
+                    <h3>card</h3><span class="tag">simple</span><span class="tag">withHeader</span><span
+                        class="tag">withFooter</span><span class="tag">imageTop</span>
+                </div>
+                <div class="tile">
+                    <h3>list</h3><span class="tag">simple</span><span class="tag">group</span><span
+                        class="tag">ordered</span>
+                </div>
+                <div class="tile">
+                    <h3>menu</h3><span class="tag">simple</span><span class="tag">cards</span>
+                </div>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>What should stay in your mind?</h2>
+            <p>The list may grow. New control families may appear. Existing families may gain new variations.</p>
+            <p>But the reading pattern remains familiar:</p>
+            <div class="flow">
+                <div class="step"><b>Control</b><span class="muted small">The family</span></div>
+                <div class="arrow">→</div>
+                <div class="step"><b>Variation</b><span class="muted small">The chosen form</span></div>
+                <div class="arrow">→</div>
+                <div class="step"><b>Contract</b><span class="muted small">The shared three-key shape</span></div>
+            </div>
+            <p>That consistency is the heart of declarative-definitions.</p>
+            <div class="actions"><a class="btn" href="./monaco/v1/index.html">Explore V1 definitions →</a><a
+                    class="btn secondary" href="./index.html">Read the story again</a></div>
+        </section>
+        <div class="chapter"><a href="./04-reading-a-definition.html">← Previous: Read the JSON</a><a
+                href="./index.html">Back to story home ↑</a></div>
+    </main>
+    <footer class="footer">declarative-definitions · V1 · KeshavSoft</footer>
+</body>
+
+</html>
