@@ -202,7 +202,7 @@ var e = {
 			instructions: ["buildSelectOptionsOnly"],
 			"instructions-type": [{
 				type: "single",
-				key: "buildSelectOptions"
+				key: "buildOptionsArray"
 			}]
 		}
 	},
@@ -340,7 +340,7 @@ var e = {
 	}
 }, t = {
 	name: "declarative-definitions",
-	version: "1.8.0"
+	version: "1.9.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
