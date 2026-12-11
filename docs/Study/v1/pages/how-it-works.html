@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Declarative Definitions Work — Study V1</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a class="active" href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 02 · Architecture &amp; Execution</span>
+      <h1>How <span class="highlight">Declarative Definitions</span> Work</h1>
+      <p class="lead">
+        A definition file does not render HTML by itself. It acts as the bridge connecting a base JSON spec,
+        your runtime data, a step-execution renderer, and a JSON-to-DOM compiler.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">End-to-End Pipeline</span>
+      <h2>The Four-Stage Rendering Flow</h2>
+      <p>
+        In the KeshavSoft ecosystem (as demonstrated in <code>samples/v9/withFooter/index.js</code>), four
+        pieces collaborate at runtime to turn JSON definitions into live browser elements:
+      </p>
+
+      <div class="flow">
+        <div class="step">
+          <span class="num">Stage 01 · Base Spec</span>
+          <b>declarative-spec</b>
+          <span class="small muted">Provides the cloned base JSON DOM skeleton (e.g., <code>spec.tableWithFooter</code>).</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Stage 02 · Blueprint</span>
+          <b>declarative-definitions</b>
+          <span class="small muted">Supplies <code>baseFromSpec</code> and ordered <code>instructions-type</code> steps.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Stage 03 · Runner</span>
+          <b>runInstructions</b>
+          <span class="small muted">Executes each step using <code>base</code> and <code>{ columns, data }</code>.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Stage 04 · Compiler</span>
+          <b>jsonToDom</b>
+          <span class="small muted">Mounts the resulting JSON spec into <code>targetHtmlId</code>.</span>
+        </div>
+      </div>
+
+      <p>
+        Because the starting spec is cloned with <code>structuredClone(...)</code> before running instructions,
+        the original spec stays untouched and the same blueprint can render multiple tables or controls on the
+        same page with completely different datasets.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Module Entry &amp; Registration</span>
+      <h2>What Happens When You Import the Package</h2>
+      <p>
+        Looking at <code>src/index.js</code> and <code>src/v9/index.js</code>, importing
+        <code>declarative-definitions</code> does three things immediately:
+      </p>
+      <ul class="list">
+        <li>Loads the JSON catalog from <code>./definitions.json</code> using ESM JSON import syntax.</li>
+        <li>Loads package metadata from <code>./meta.js</code> (<code>{ name: "declarative-definitions", version: "1.9.1" }</code>).</li>
+        <li>Calls <code>registerGlobal(definitions)</code> from <code>src/v9/register.js</code>, which populates <code>globalThis.ks.declarative.definitions</code>.</li>
+      </ul>
+
+      <pre><code>// src/v9/register.js
+import meta from "./meta.js";
+
+const registerGlobal = (definitions) => {
+  if (typeof globalThis === "undefined") return;
+
+  globalThis.ks ??= {};
+  globalThis.ks.declarative ??= {};
+  globalThis.ks.declarative.definitions = { meta, data: definitions };
+};
+
+export default registerGlobal;</code></pre>
+
+      <p class="small muted">
+        This dual behavior means the package works both as a standard ES module export (<code>import definitions from "declarative-definitions"</code>)
+        and as a global registry for browser scripts that read <code>window.ks.declarative.definitions</code>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Step Execution Model</span>
+      <h2>Understanding <code>instructions</code> vs. <code>instructions-type</code></h2>
+      <p>
+        In <code>src/v9/definitions.json</code>, every variation includes both a human-readable
+        <code>instructions</code> array and a structured <code>instructions-type</code> array consumed by
+        <code>json-renderers-run-instructions-steps</code>.
+      </p>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3><code>"type": "single"</code></h3>
+          <p class="small muted">
+            Runs a single named transformation key against the cloned base spec—for example
+            <code>buildColgroup</code>, <code>buildHeader</code>, <code>buildBody</code>, or
+            <code>options-search</code>.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3><code>"type": "multi"</code></h3>
+          <p class="small muted">
+            Triggers a composite or multi-step key—for example <code>set-serial</code>,
+            <code>options-show-button</code>, <code>options-show-edit-button</code> in
+            <code>table.full</code>, or <code>card-with-footer</code> in <code>card.withFooter</code>.
+          </p>
+        </div>
+      </div>
+
+      <pre><code>"simpleSortable": {
+  "baseFromSpec": "tableSimple",
+  "instructions": [
+    "buildColgroup",
+    "buildHeaderClickable",
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildColgroup" },
+    { "type": "single", "key": "buildHeaderClickable" },
+    { "type": "single", "key": "buildBody" }
+  ]
+}</code></pre>
+
+      <div class="callout">
+        <strong>Why keep names decoupled from implementation?</strong> Notice that
+        <code>declarative-definitions</code> never imports DOM renderer code. It only declares the keys
+        (like <code>buildHeaderClickable</code>). That lets you swap or upgrade renderer implementations
+        independently without rewriting your component definitions.
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Build &amp; Distribution Sync</span>
+      <h2>How Versioned JSON Docs Stay Updated</h2>
+      <p>
+        The repository includes <code>scripts/sync-latest-json.mjs</code> (invoked via
+        <code>npm run build:json</code>). It inspects <code>src/</code> for the highest versioned folder
+        (currently <code>v9</code>) and copies its <code>.json</code> files into
+        <code>docs/json/v9/definitions.json</code> so static documentation, GitHub Pages consumers, and
+        browser samples always have direct HTTP access to the latest JSON contract.
+      </p>
+    </section>
+
+    <div class="pager">
+      <a href="./what-is-declarative-definition.html">← Previous: What Is It</a>
+      <a href="./examples.html">Next: Examples →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V1</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

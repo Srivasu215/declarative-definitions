@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ways to Use Declarative Definitions — Study V1</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a class="active" href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 04 · Integration Patterns</span>
+      <h1>How to Use It in <span class="highlight">Different Ways</span></h1>
+      <p class="lead">
+        Whether you work in Node.js with npm, plain browser ES modules, CDN-hosted JSON, or global script
+        bundles, <code>declarative-definitions</code> supports multiple integration patterns out of the box.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 01 · npm &amp; ES Modules</span>
+      <h2>1. Install and Import via Node / Bundlers</h2>
+      <p>
+        Install the zero-dependency package from npm and import either the default definitions object or named
+        exports (<code>definitions</code> and <code>meta</code>) exposed by <code>src/index.js</code>:
+      </p>
+      <pre><code>npm install declarative-definitions</code></pre>
+      <pre><code>import definitions, { meta } from "declarative-definitions";
+
+console.log(meta); // { name: "declarative-definitions", version: "1.9.1" }
+console.log(definitions.table.simple);
+console.log(definitions.card.withHeader);</code></pre>
+      <p class="small muted">
+        In <code>package.json</code>, the package entry point (<code>"main": "./src/index.js"</code>) points
+        directly to the latest version (<code>./v9/index.js</code>).
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 02 · Direct JSON Imports</span>
+      <h2>2. Import or Fetch Raw <code>definitions.json</code></h2>
+      <p>
+        If your project only needs the static JSON contract without running JavaScript registration code, you
+        can import a versioned JSON file directly using import attributes or fetch it over HTTP:
+      </p>
+      <pre><code>// Local workspace or ES module with JSON import attribute
+import definitions from "https://keshavsoft.github.io/declarative-definitions/json/v9/definitions.json" with { type: "json" };
+
+// Or using standard fetch in any browser / Node environment
+const response = await fetch("https://keshavsoft.github.io/declarative-definitions/json/v9/definitions.json");
+const definitionsFromFetch = await response.json();</code></pre>
+      <p class="small muted">
+        Synced JSON files live under <code>docs/json/v2/</code> through <code>docs/json/v9/</code>, making
+        it easy to pin a specific schema release.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 03 · Browser Global Bundle</span>
+      <h2>3. Load the Minified Bundle and Read <code>globalThis.ks</code></h2>
+      <p>
+        When working with plain HTML pages that do not use a bundler, load the built distribution script
+        (for example <code>docs/dist/v9/min.js</code> or <code>docs/dist/min.js</code>). Upon execution,
+        <code>registerGlobal</code> attaches the definitions automatically to <code>globalThis.ks</code>:
+      </p>
+      <pre><code>&lt;script type="module" src="https://keshavsoft.github.io/declarative-definitions/dist/v9/min.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const { meta, data } = globalThis.ks.declarative.definitions;
+  console.log("Loaded:", meta.version);
+  console.log("Table variations:", Object.keys(data.table));
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 04 · With KeshavSoft Renderers</span>
+      <h2>4. Feed Definitions Into <code>runInstructions</code> &amp; <code>jsonToDom</code></h2>
+      <p>
+        The primary runtime use case is passing a blueprint's <code>instructions-type</code> array into
+        <code>window.ks.jsonRenderers.runInstructions.steps.runInstructions(...)</code> alongside a cloned
+        base spec and your dataset:
+      </p>
+      <pre><code>const baseSpec = structuredClone(spec[definitions.table.withFooter.baseFromSpec]);
+const steps = definitions.table.withFooter["instructions-type"];
+
+const compiledJson = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
+  instructions: steps,
+  base: baseSpec,
+  data: { columns, data },
+  showLog: false
+});
+
+window.ks.jsonToDom.appendToDom({
+  jsonSpec: compiledJson,
+  targetHtmlId: "dom-render-container",
+  appendPosition: "replace"
+});</code></pre>
+      <p class="small muted">
+        Notice that <code>definitions.table.withFooter.baseFromSpec</code> dynamically gives you the exact
+        key (<code>"tableWithFooter"</code>) to look up on <code>spec</code>!
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 05 · Inspecting &amp; Pinning Versions</span>
+      <h2>5. Explore in Monaco Studio or Pin Older Versions</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Interactive Monaco Studio</h3>
+          <p class="small muted">
+            Browse, edit, and test definitions visually using the built-in Monaco Studio pages located under
+            <code>docs/monaco/</code>.
+          </p>
+          <p style="margin-top: 12px;">
+            <a class="btn secondary" href="../../../monaco/index.html">Open Monaco Studio →</a>
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>Version Selection</h3>
+          <p class="small muted">
+            Active source versions live in <code>src/v7</code>, <code>src/v8</code>, and <code>src/v9</code>,
+            while early prototypes (<code>v1</code>–<code>v6</code>) are preserved in <code>archive/src/</code>
+            and <code>docs/json/v2</code>–<code>v9</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="./examples.html">← Previous: Examples</a>
+      <a href="../index.html">Back to Report Overview ↑</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V1</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

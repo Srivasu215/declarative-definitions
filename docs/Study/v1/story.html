@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story — declarative-definitions (V1)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./story.html">Story</a>
+        <a href="./pages/what-is-declarative-definition.html">What Is It</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./pages/examples.html">Examples</a>
+        <a href="./pages/how-to-use.html">Ways to Use</a>
+        <a href="../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">The Story · README &amp; Architecture</span>
+      <h1>The Story of <span class="highlight">declarative-definitions</span></h1>
+      <p class="lead">
+        Part of the <strong>KeshavSoft Declarative UI Architecture</strong> (Tier 4: Component Blueprints &amp; Options)
+        — high-level declarative UI component blueprints, option configurations, and assembly contracts for
+        JSON-to-DOM compilers.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">From README.md · The Story</span>
+      <h2>Why Component Contracts Replace Imperative UI Code</h2>
+      <p>
+        In building web applications, developers frequently rebuild components (tables, selects, forms,
+        cards) with tightly coupled options like search bars, pagination, and button actions. Repeating
+        that imperative DOM wiring across screens makes applications harder to maintain and harder to evolve.
+      </p>
+      <p>
+        <strong>declarative-definitions</strong> serves as the top-level architectural contract to solve this:
+      </p>
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>1. Decoupled Blueprints</h3>
+          <p class="small muted">
+            Bundles base tag specifications (<code>baseFromSpec</code>) and multi-step transformation
+            <code>instructions</code> into a single declarative structure.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>2. Standard Component Library</h3>
+          <p class="small muted">
+            Supplies ready-to-use contracts across UI families—including 9 active families (24 variations)
+            in <code>src/v9/definitions.json</code> such as <code>table</code>, <code>select</code>,
+            <code>dataList</code>, <code>searchInput</code>, <code>form</code>, <code>accordion</code>,
+            <code>card</code>, <code>list</code>, and <code>menu</code>.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>3. Plug-and-Play Options</h3>
+          <p class="small muted">
+            Declarative configurations for search input frames, serial numbering roots, and action buttons
+            without writing imperative UI code (<code>options</code> in v1, or option steps in
+            <code>instructions-type</code> in v9).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <article class="topic-card">
+      <span class="eyebrow">Page 01 · Concepts</span>
+      <h3>What Is a Declarative Definition?</h3>
+      <p>
+        Every definition is organized into two levels: the control family (<code>table</code>,
+        <code>select</code>, <code>card</code>) and the variation (<code>simple</code>,
+        <code>bodyOnly</code>, <code>withFooter</code>). Inside each variation sits the shared contract
+        keys (<code>baseFromSpec</code>, <code>instructions</code>, and <code>instructions-type</code> or
+        <code>options</code>).
+      </p>
+      <div class="topic-footer">
+        <span class="muted small">Two-level hierarchy, contract keys, and full 24-definition inventory.</span>
+        <a class="btn" href="./pages/what-is-declarative-definition.html">Read Page 01 →</a>
+      </div>
+    </article>
+
+    <article class="topic-card">
+      <span class="eyebrow">Page 02 · Architecture &amp; Pipeline</span>
+      <h3>How Declarative Definitions Work</h3>
+      <p>
+        Definitions work alongside <code>declarative-spec</code>,
+        <code>json-renderers-run-instructions-steps</code>, and <code>json-to-dom</code>. When imported, the
+        package also registers itself on <code>globalThis.ks.declarative.definitions</code> and executes
+        <code>single</code> or <code>multi</code> instruction steps against cloned base specs.
+      </p>
+      <div class="topic-footer">
+        <span class="muted small">4-stage pipeline, global registration, and step execution model.</span>
+        <a class="btn" href="./pages/how-it-works.html">Read Page 02 →</a>
+      </div>
+    </article>
+
+    <article class="topic-card">
+      <span class="eyebrow">Page 03 · Concrete Blueprints</span>
+      <h3>Examples From the Repository</h3>
+      <p>
+        Inspect real JSON definitions from <code>src/v9/definitions.json</code>—from minimal
+        <code>table.bodyOnly</code> and <code>select.optionsOnly</code> to feature-rich
+        <code>table.full</code> and the complete browser sample in <code>samples/v9/withFooter/</code>.
+      </p>
+      <div class="topic-footer">
+        <span class="muted small">Side-by-side blueprints and runnable HTML/JS pipeline code.</span>
+        <a class="btn" href="./pages/examples.html">Read Page 03 →</a>
+      </div>
+    </article>
+
+    <article class="topic-card">
+      <span class="eyebrow">Page 04 · Integration Patterns</span>
+      <h3>How to Use Declarative Definitions in Different Ways</h3>
+      <p>
+        Consume <code>declarative-definitions</code> via npm ES modules, raw versioned JSON imports or
+        <code>fetch</code>, browser global bundles (<code>globalThis.ks.declarative.definitions</code>), or
+        explore variations visually in Monaco Studio.
+      </p>
+      <div class="topic-footer">
+        <span class="muted small">npm ESM, direct JSON, CDN globals, renderers, and Monaco Studio.</span>
+        <a class="btn" href="./pages/how-to-use.html">Read Page 04 →</a>
+      </div>
+    </article>
+
+    <div class="pager">
+      <a href="./index.html">← Back to Home</a>
+      <a href="./pages/what-is-declarative-definition.html">Next: What Is It →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V1</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./pages/what-is-declarative-definition.html">What Is It</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./pages/examples.html">Examples</a>
+        <a href="./pages/how-to-use.html">Ways to Use</a>
+        <a href="../../monaco/index.html">Monaco</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

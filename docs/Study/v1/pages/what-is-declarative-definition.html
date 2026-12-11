@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is a Declarative Definition? — Study V1</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a class="active" href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 01 · Concepts</span>
+      <h1>What Is a <span class="highlight">Declarative Definition?</span></h1>
+      <p class="lead">
+        A declarative definition is a reusable JSON blueprint that states <em>which base UI structure</em> to
+        start from and <em>which assembly steps</em> to run—without writing imperative DOM creation code.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Core Idea</span>
+      <h2>Describing Intent Instead of Imperative DOM Code</h2>
+      <p>
+        In traditional UI scripting, building a table or form requires manually calling
+        <code>document.createElement</code>, looping over columns, attaching headers, appending rows, and
+        wiring optional toolbars. That imperative code mixes <strong>what the component is</strong> with
+        <strong>how to mutate the DOM</strong>, making variations hard to share or inspect.
+      </p>
+      <p>
+        Within the KeshavSoft Declarative UI Architecture, <code>declarative-definitions</code> serves as
+        <strong>Tier 4: Component Blueprints &amp; Options</strong>. Instead of containing HTML strings or
+        DOM-manipulation functions, a definition is pure JSON data that names a starting specification and
+        lists the transformation steps required to turn raw data into a complete UI specification.
+      </p>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Imperative Approach</h3>
+          <p class="small muted">
+            Every page writes custom JavaScript loops to create <code>&lt;table&gt;</code>,
+            <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, search bars, and action buttons.
+            Changing structure requires editing logic across many files.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>Declarative Definition Approach</h3>
+          <p class="small muted">
+            Each component variation is declared once as JSON (for example <code>table.simple</code> or
+            <code>table.withFooter</code>). Renderers read the blueprint and build the structure consistently.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Hierarchy</span>
+      <h2>The Two-Level Structure: Control Family → Variation</h2>
+      <p>
+        Every definitions catalog is organized into two predictable nesting levels so consumers can locate
+        any blueprint immediately:
+      </p>
+      <div class="flow">
+        <div class="step">
+          <span class="num">Level 01 · Control Family</span>
+          <b>table, select, card…</b>
+          <span class="small muted">Answers: What type of UI control is this?</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Level 02 · Variation</span>
+          <b>simple, bodyOnly, withFooter…</b>
+          <span class="small muted">Answers: Which form of that control do we want?</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Level 03 · Contract</span>
+          <b>baseFromSpec + instructions</b>
+          <span class="small muted">Answers: How is this variation assembled?</span>
+        </div>
+      </div>
+      <p class="small muted">
+        Keeping the family separate from the variation prevents flat naming clutter and makes it obvious
+        which blueprints belong together.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Contract Keys</span>
+      <h2>Anatomy of a Definition Object</h2>
+      <p>
+        Across the repository's evolution—from early <code>v1</code> contracts to the current <code>v9</code>
+        catalog in <code>src/v9/definitions.json</code>—each variation follows a consistent set of keys:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Type</th>
+              <th>Role in the Contract</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>baseFromSpec</code></td>
+              <td><code>string</code></td>
+              <td>
+                Names the starting JSON-DOM skeleton from <code>declarative-spec</code> (for example
+                <code>"tableSimple"</code>, <code>"tableWithFooter"</code>, or <code>"selectBase"</code>).
+              </td>
+            </tr>
+            <tr>
+              <td><code>instructions</code></td>
+              <td><code>string[]</code></td>
+              <td>
+                Ordered array of builder step names such as <code>"buildColgroup"</code>,
+                <code>"buildHeader"</code>, <code>"buildBody"</code>, or <code>"buildCardBody"</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>instructions-type</code></td>
+              <td><code>Array&lt;{ type, key }&gt;</code></td>
+              <td>
+                Used in <code>v7</code>–<code>v9</code> for step runners: each step declares
+                <code>"type": "single"</code> or <code>"type": "multi"</code> alongside its builder
+                <code>"key"</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>options</code></td>
+              <td><code>object</code></td>
+              <td>
+                Present in <code>v1</code> contracts (such as <code>archive/src/v1/definitions.json</code>)
+                to declare optional features like <code>search</code>, <code>serial</code>, and row action
+                buttons. In <code>v9</code>, option steps are folded into <code>instructions</code> and
+                <code>instructions-type</code> (for example in <code>table.full</code> and
+                <code>table.simpleWithSearch</code>).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Catalog Inventory</span>
+      <h2>Control Families in <code>src/v9/definitions.json</code></h2>
+      <p>
+        The latest <code>v9</code> definition file provides 9 top-level control families and 24 named
+        variations:
+      </p>
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>table</h3>
+          <span class="tag">headerOnly</span>
+          <span class="tag">simple</span>
+          <span class="tag">withFooter</span>
+          <span class="tag">bodyOnly</span>
+          <span class="tag">simpleSortable</span>
+          <span class="tag">full</span>
+          <span class="tag">simpleWithSearch</span>
+        </div>
+        <div class="subcard">
+          <h3>select</h3>
+          <span class="tag">simple</span>
+          <span class="tag">optionsOnly</span>
+        </div>
+        <div class="subcard">
+          <h3>dataList</h3>
+          <span class="tag">simple</span>
+        </div>
+        <div class="subcard">
+          <h3>searchInput</h3>
+          <span class="tag">simple</span>
+        </div>
+        <div class="subcard">
+          <h3>form</h3>
+          <span class="tag">simple</span>
+        </div>
+        <div class="subcard">
+          <h3>accordion</h3>
+          <span class="tag">simple</span>
+          <span class="tag">flush</span>
+        </div>
+        <div class="subcard">
+          <h3>card</h3>
+          <span class="tag">simple</span>
+          <span class="tag">withHeader</span>
+          <span class="tag">withFooter</span>
+          <span class="tag">imageTop</span>
+        </div>
+        <div class="subcard">
+          <h3>list</h3>
+          <span class="tag">simple</span>
+          <span class="tag">group</span>
+          <span class="tag">ordered</span>
+        </div>
+        <div class="subcard">
+          <h3>menu</h3>
+          <span class="tag">simple</span>
+          <span class="tag">cards</span>
+          <span class="tag">bs5</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="../index.html">← Back to Report Overview</a>
+      <a href="./how-it-works.html">Next: How It Works →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V1</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

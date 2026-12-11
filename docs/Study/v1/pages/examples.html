@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Declarative Definitions Examples — Study V1</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a class="active" href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 03 · Concrete Blueprints</span>
+      <h1>Real <span class="highlight">Examples</span> From the Repository</h1>
+      <p class="lead">
+        Below are real component definitions taken directly from <code>src/v9/definitions.json</code>,
+        contrasted with the <code>v1</code> options format and paired with a full working browser sample.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 01 · Minimal vs. Standard Table</span>
+      <h2>Comparing <code>table.bodyOnly</code> and <code>table.simple</code></h2>
+      <p>
+        Both variations belong to the <code>table</code> family, yet each requests a different starting spec
+        and instruction sequence:
+      </p>
+      <div class="grid-2">
+        <div>
+          <h3><code>table.bodyOnly</code></h3>
+          <pre><code>{
+  "baseFromSpec": "tableBodyOnly",
+  "instructions": [
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildBody" }
+  ]
+}</code></pre>
+        </div>
+        <div>
+          <h3><code>table.simple</code></h3>
+          <pre><code>{
+  "baseFromSpec": "tableSimple",
+  "instructions": [
+    "buildColgroup",
+    "buildHeader",
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildColgroup" },
+    { "type": "single", "key": "buildHeader" },
+    { "type": "single", "key": "buildBody" }
+  ]
+}</code></pre>
+        </div>
+      </div>
+      <p class="small muted">
+        Notice how <code>bodyOnly</code> omits column groups and headers completely, while
+        <code>simple</code> constructs all three table sections in order.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 02 · Feature-Rich Tables</span>
+      <h2>Adding Search, Serial Numbers, and Buttons (<code>table.simpleWithSearch</code> &amp; <code>table.full</code>)</h2>
+      <p>
+        More capable tables compose extra option steps in <code>instructions-type</code> using both
+        <code>single</code> and <code>multi</code> step types:
+      </p>
+      <pre><code>"simpleWithSearch": {
+  "baseFromSpec": "tableSimple",
+  "instructions": [
+    "buildColgroup",
+    "buildHeader",
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildColgroup" },
+    { "type": "single", "key": "buildHeader" },
+    { "type": "single", "key": "buildBody" },
+    { "type": "single", "key": "options-search" },
+    { "type": "single", "key": "options-search-showLabel" }
+  ]
+}</code></pre>
+
+      <p>
+        In <code>table.full</code>, the definition extends <code>tableWithFooter</code> with search labels,
+        helpers, inputs, serial numbering (<code>"type": "multi", "key": "set-serial"</code>), and row
+        action buttons (<code>"options-show-button"</code>, <code>"options-show-edit-button"</code>).
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 03 · Select, Card, Accordion, and Menu</span>
+      <h2>Non-Table Control Blueprints</h2>
+      <p>
+        The exact same contract governs every other UI family in <code>src/v9/definitions.json</code>:
+      </p>
+      <div class="grid-2">
+        <div>
+          <h3><code>select.simple</code> &amp; <code>select.optionsOnly</code></h3>
+          <pre><code>"select": {
+  "simple": {
+    "baseFromSpec": "selectBase",
+    "instructions": ["buildSelectWithOptions"],
+    "instructions-type": [
+      { "type": "single", "key": "buildSelectWithOptions" }
+    ]
+  },
+  "optionsOnly": {
+    "baseFromSpec": "selectOptionsOnlyBase",
+    "instructions": ["buildSelectOptionsOnly"],
+    "instructions-type": [
+      { "type": "single", "key": "buildOptionsArray" }
+    ]
+  }
+}</code></pre>
+        </div>
+        <div>
+          <h3><code>card.withFooter</code> &amp; <code>menu.bs5</code></h3>
+          <pre><code>"card": {
+  "withFooter": {
+    "baseFromSpec": "cardWithFooter",
+    "instructions": [
+      "buildCardHeader",
+      "buildCardBody",
+      "buildCardFooter"
+    ],
+    "instructions-type": [
+      { "type": "multi", "key": "card-with-footer" }
+    ]
+  }
+},
+"menu": {
+  "bs5": {
+    "baseFromSpec": "headerBase",
+    "instructions": ["buildHeaderNavItems"],
+    "instructions-type": [
+      { "type": "single", "key": "buildHeaderNavItems" }
+    ]
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 04 · End-to-End Browser Sample</span>
+      <h2>Full Pipeline From <code>samples/v9/withFooter/</code></h2>
+      <p>
+        Here is how a working page in <code>samples/v9/withFooter/</code> combines a column schema, JSON
+        rows, a base spec, a definition's <code>instructions-type</code>, and the DOM renderer:
+      </p>
+
+      <h3>1. Column Schema (<code>columns.json</code>) &amp; Row Data (<code>data.json</code>)</h3>
+      <pre><code>// columns.json (excerpt)
+[
+  { "columnName": "itemName", "label": "Item Name", "type": "text", "width": "260px", "required": true },
+  { "columnName": "category", "label": "Category", "type": "select", "width": "180px", "options": ["Fasteners", "Raw Materials"] }
+]
+
+// data.json (excerpt)
+[
+  { "itemName": "0.09/30mm High Tensile Bolt", "category": "Fasteners", "baseUnit": "kgs" }
+]</code></pre>
+
+      <h3>2. HTML Shell (<code>index.html</code>)</h3>
+      <pre><code>&lt;main class="container py-4"&gt;
+  &lt;div id="dom-render-container" class="mt-3"&gt;&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;script type="module"
+  src="https://keshavsoft.github.io/json-renderers-run-instructions-steps/dist/v17/min.js"&gt;&lt;/script&gt;
+&lt;script type="module"
+  src="https://keshavsoft.github.io/json-to-dom/dist/v42/min.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="./index.js"&gt;&lt;/script&gt;</code></pre>
+
+      <h3>3. Wiring It Together (<code>index.js</code>)</h3>
+      <pre><code>import columns from "./columns.json" with { type: "json" };
+import data from "./data.json" with { type: "json" };
+import spec from "https://keshavsoft.github.io/declarative-spec/json/v4/spec.json" with { type: "json" };
+import definitions from "../../../docs/json/v8/definitions.json" with { type: "json" };
+
+const targetHtmlId = "dom-render-container";
+const localBase = structuredClone(spec?.tableWithFooter);
+const instructions = definitions?.table?.simpleWithSearch["instructions-type"];
+
+const result = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
+  instructions,
+  base: localBase,
+  data: { columns, data },
+  showLog: true
+});
+
+window.ks.jsonToDom.appendToDom({
+  jsonSpec: result,
+  targetHtmlId,
+  appendPosition: "replace",
+  showLog: false
+});</code></pre>
+    </section>
+
+    <div class="pager">
+      <a href="./how-it-works.html">← Previous: How It Works</a>
+      <a href="./how-to-use.html">Next: Ways to Use →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V1</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
