@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ways to Use — declarative-definitions (Study V2)</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a class="active" href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 04 · Consumption Patterns</span>
+      <h1>Different Ways to Use <span class="highlight">declarative-definitions</span></h1>
+      <p class="lead">
+        All integration modes supported directly by this repository: npm ES modules, raw versioned JSON,
+        minified browser global bundles, step-runner pipelines, and Monaco Studio.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 01 · npm &amp; ES Modules</span>
+      <h2>1. Import via <code>src/index.js</code></h2>
+      <pre><code>npm install declarative-definitions</code></pre>
+      <pre><code>import definitions, { meta } from "declarative-definitions";
+
+console.log(meta); // { name: "declarative-definitions", version: "1.9.1" }
+console.log(definitions.table.simple);
+console.log(definitions.card.withHeader);</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 02 · Direct JSON</span>
+      <h2>2. Import or Fetch <code>docs/json/v9/definitions.json</code></h2>
+      <pre><code>import definitions from "https://keshavsoft.github.io/declarative-definitions/json/v9/definitions.json" with { type: "json" };
+
+// Or fetch directly over HTTP:
+const response = await fetch("https://keshavsoft.github.io/declarative-definitions/json/v9/definitions.json");
+const data = await response.json();</code></pre>
+      <p class="small muted">
+        Versioned JSON snapshots are stored under <code>docs/json/v2/</code> through <code>docs/json/v9/</code>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 03 · Browser Global</span>
+      <h2>3. Load <code>docs/dist/v9/min.js</code> &amp; Read <code>globalThis.ks</code></h2>
+      <pre><code>&lt;script type="module" src="https://keshavsoft.github.io/declarative-definitions/dist/v9/min.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const { meta, data } = globalThis.ks.declarative.definitions;
+  console.log(meta.version, Object.keys(data.table));
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 04 · Step Runner Pipeline</span>
+      <h2>4. Pass <code>instructions-type</code> Into <code>runInstructions</code></h2>
+      <pre><code>const baseSpec = structuredClone(spec[definitions.table.withFooter.baseFromSpec]);
+const steps = definitions.table.withFooter["instructions-type"];
+
+const compiledJson = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
+  instructions: steps,
+  base: baseSpec,
+  data: { columns, data },
+  showLog: false
+});
+
+window.ks.jsonToDom.appendToDom({
+  jsonSpec: compiledJson,
+  targetHtmlId: "dom-render-container",
+  appendPosition: "replace"
+});</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Method 05 · Monaco &amp; Versions</span>
+      <h2>5. Explore in Monaco Studio or Select Repository Versions</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Monaco Studio</h3>
+          <p class="small muted">Inspect definitions interactively via <code>docs/monaco/</code>.</p>
+          <p style="margin-top: 10px;">
+            <a class="btn secondary" href="../../../monaco/index.html">Open Monaco Studio →</a>
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>Repository Versions</h3>
+          <p class="small muted">
+            Active source folders: <code>src/v7</code>, <code>src/v8</code>, <code>src/v9</code>. Archived
+            versions <code>v1</code>–<code>v6</code> are under <code>archive/src/</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="./examples.html">← Previous: Examples</a>
+      <a href="../index.html">Back to Home ↑</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V2</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a href="../../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

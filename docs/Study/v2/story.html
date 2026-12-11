@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repository Story — declarative-definitions (Study V2)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./story.html">Story</a>
+        <a href="./pages/what-is-declarative-definition.html">What Is It</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./pages/examples.html">Examples</a>
+        <a href="./pages/how-to-use.html">Ways to Use</a>
+        <a href="../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="panel">
+      <span class="eyebrow">README.md · Repository Story</span>
+      <h1>About <span class="highlight">declarative-definitions</span></h1>
+      <p>
+        <strong>declarative-definitions</strong> (<code>v1.9.1</code>) is Tier 4 of the KeshavSoft Declarative
+        UI Architecture: Component Blueprints &amp; Options. Its goal is to keep component specifications in
+        pure JSON contracts rather than mixing structure with application code.
+      </p>
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>Decoupled Blueprints</h3>
+          <p class="small muted">
+            Each entry pairs a base specification key (<code>baseFromSpec</code>) with ordered transformation
+            <code>instructions</code> and <code>instructions-type</code> steps.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>Standard Library</h3>
+          <p class="small muted">
+            <code>src/v9/definitions.json</code> defines 9 control families (<code>table</code>,
+            <code>select</code>, <code>dataList</code>, <code>searchInput</code>, <code>form</code>,
+            <code>accordion</code>, <code>card</code>, <code>list</code>, <code>menu</code>) across 24
+            variations.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>Repository Outputs</h3>
+          <p class="small muted">
+            Publishes ESM entry <code>src/index.js</code>, synced JSON under <code>docs/json/v2–v9/</code>,
+            minified bundles under <code>docs/dist/</code>, and runnable samples under <code>samples/v9/</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Study V2 Pages</span>
+      <h2>Explore Repository Details</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>What Is It</h3>
+          <p class="small muted">Two-level JSON structure, contract keys, and the 24 definitions in <code>src/v9/definitions.json</code>.</p>
+          <p style="margin-top: 10px;"><a href="./pages/what-is-declarative-definition.html">Open Page →</a></p>
+        </div>
+        <div class="subcard">
+          <h3>How It Works</h3>
+          <p class="small muted"><code>src/v9/index.js</code> registration, <code>instructions-type</code> steps, and <code>sync-latest-json.mjs</code>.</p>
+          <p style="margin-top: 10px;"><a href="./pages/how-it-works.html">Open Page →</a></p>
+        </div>
+        <div class="subcard">
+          <h3>Examples</h3>
+          <p class="small muted">Real JSON definitions from <code>src/v9</code> and the working pipeline in <code>samples/v9/withFooter/</code>.</p>
+          <p style="margin-top: 10px;"><a href="./pages/examples.html">Open Page →</a></p>
+        </div>
+        <div class="subcard">
+          <h3>Ways to Use</h3>
+          <p class="small muted">npm ESM imports, raw JSON imports, browser globals, renderer usage, and Monaco Studio.</p>
+          <p style="margin-top: 10px;"><a href="./pages/how-to-use.html">Open Page →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="./index.html">← Back to Home</a>
+      <a href="./pages/what-is-declarative-definition.html">Next: What Is It →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V2</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./pages/what-is-declarative-definition.html">What Is It</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./pages/examples.html">Examples</a>
+        <a href="./pages/how-to-use.html">Ways to Use</a>
+        <a href="../../monaco/index.html">Monaco</a>
+        <a href="../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

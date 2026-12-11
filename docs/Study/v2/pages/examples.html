@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examples — declarative-definitions (Study V2)</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a class="active" href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 03 · Repository Examples</span>
+      <h1>Examples From <span class="highlight">src/v9</span> &amp; <span class="highlight">samples/v9</span></h1>
+      <p class="lead">
+        Concrete definitions copied directly from <code>src/v9/definitions.json</code> and wired together in
+        <code>samples/v9/withFooter/</code>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 01 · Table Variations</span>
+      <h2><code>table.bodyOnly</code> vs. <code>table.simple</code></h2>
+      <div class="grid-2">
+        <div>
+          <h3><code>table.bodyOnly</code></h3>
+          <pre><code>{
+  "baseFromSpec": "tableBodyOnly",
+  "instructions": [
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildBody" }
+  ]
+}</code></pre>
+        </div>
+        <div>
+          <h3><code>table.simple</code></h3>
+          <pre><code>{
+  "baseFromSpec": "tableSimple",
+  "instructions": [
+    "buildColgroup",
+    "buildHeader",
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildColgroup" },
+    { "type": "single", "key": "buildHeader" },
+    { "type": "single", "key": "buildBody" }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 02 · Search &amp; Options</span>
+      <h2><code>table.simpleWithSearch</code></h2>
+      <pre><code>"simpleWithSearch": {
+  "baseFromSpec": "tableSimple",
+  "instructions": [
+    "buildColgroup",
+    "buildHeader",
+    "buildBody"
+  ],
+  "instructions-type": [
+    { "type": "single", "key": "buildColgroup" },
+    { "type": "single", "key": "buildHeader" },
+    { "type": "single", "key": "buildBody" },
+    { "type": "single", "key": "options-search" },
+    { "type": "single", "key": "options-search-showLabel" }
+  ]
+}</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 03 · Select, Card &amp; Menu</span>
+      <h2>Other Control Families</h2>
+      <div class="grid-2">
+        <div>
+          <h3><code>select.simple</code> &amp; <code>select.optionsOnly</code></h3>
+          <pre><code>"select": {
+  "simple": {
+    "baseFromSpec": "selectBase",
+    "instructions": ["buildSelectWithOptions"],
+    "instructions-type": [
+      { "type": "single", "key": "buildSelectWithOptions" }
+    ]
+  },
+  "optionsOnly": {
+    "baseFromSpec": "selectOptionsOnlyBase",
+    "instructions": ["buildSelectOptionsOnly"],
+    "instructions-type": [
+      { "type": "single", "key": "buildOptionsArray" }
+    ]
+  }
+}</code></pre>
+        </div>
+        <div>
+          <h3><code>card.withFooter</code> &amp; <code>menu.bs5</code></h3>
+          <pre><code>"card": {
+  "withFooter": {
+    "baseFromSpec": "cardWithFooter",
+    "instructions": [
+      "buildCardHeader",
+      "buildCardBody",
+      "buildCardFooter"
+    ],
+    "instructions-type": [
+      { "type": "multi", "key": "card-with-footer" }
+    ]
+  }
+},
+"menu": {
+  "bs5": {
+    "baseFromSpec": "headerBase",
+    "instructions": ["buildHeaderNavItems"],
+    "instructions-type": [
+      { "type": "single", "key": "buildHeaderNavItems" }
+    ]
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Example 04 · Working Sample</span>
+      <h2><code>samples/v9/withFooter/index.js</code></h2>
+      <pre><code>import columns from "./columns.json" with { type: "json" };
+import data from "./data.json" with { type: "json" };
+import spec from "https://keshavsoft.github.io/declarative-spec/json/v4/spec.json" with { type: "json" };
+import definitions from "../../../docs/json/v8/definitions.json" with { type: "json" };
+
+const targetHtmlId = "dom-render-container";
+const localBase = structuredClone(spec?.tableWithFooter);
+const instructions = definitions?.table?.simpleWithSearch["instructions-type"];
+
+const result = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
+  instructions,
+  base: localBase,
+  data: { columns, data },
+  showLog: true
+});
+
+window.ks.jsonToDom.appendToDom({
+  jsonSpec: result,
+  targetHtmlId,
+  appendPosition: "replace",
+  showLog: false
+});</code></pre>
+    </section>
+
+    <div class="pager">
+      <a href="./how-it-works.html">← Previous: How It Works</a>
+      <a href="./how-to-use.html">Next: Ways to Use →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V2</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a href="../../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

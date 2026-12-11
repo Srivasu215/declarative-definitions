@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is a Declarative Definition? — Study V2</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a class="active" href="./what-is-declarative-definition.html">What Is It</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="badge">Page 01 · Repository Blueprints</span>
+      <h1>What Is a <span class="highlight">Declarative Definition?</span></h1>
+      <p class="lead">
+        In <code>declarative-definitions</code> (<code>v1.9.1</code>), a declarative definition is a JSON
+        contract stored in <code>src/v9/definitions.json</code> that specifies a component's base spec name
+        and ordered assembly steps.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Repository Role</span>
+      <h2>Tier 4 Component Contract</h2>
+      <p>
+        Within the KeshavSoft Declarative UI Architecture, this repository serves as <strong>Tier 4:
+        Component Blueprints &amp; Options</strong>. It stores zero DOM or rendering implementation code;
+        instead, each definition names which base spec from <code>declarative-spec</code> to start from and
+        which instruction keys a step runner should execute.
+      </p>
+      <div class="flow">
+        <div class="step">
+          <span class="num">Level 01 · Control Family</span>
+          <b>table, select, card…</b>
+          <span class="small muted">Top-level key in <code>definitions.json</code>.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Level 02 · Variation</span>
+          <b>simple, bodyOnly, full…</b>
+          <span class="small muted">Named variant inside the control family.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">Level 03 · Contract</span>
+          <b>baseFromSpec + instructions</b>
+          <span class="small muted">Base spec key and ordered step instructions.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Contract Keys</span>
+      <h2>Keys Inside a Definition</h2>
+      <p>
+        Every variation in <code>src/v9/definitions.json</code> and earlier versions (<code>v1</code>–<code>v8</code>)
+        follows these contract keys:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Type</th>
+              <th>Role in Repository</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>baseFromSpec</code></td>
+              <td><code>string</code></td>
+              <td>
+                Key name in <code>declarative-spec</code> (such as <code>"tableSimple"</code>,
+                <code>"tableWithFooter"</code>, or <code>"selectBase"</code>).
+              </td>
+            </tr>
+            <tr>
+              <td><code>instructions</code></td>
+              <td><code>string[]</code></td>
+              <td>
+                Ordered list of builder keys (for example <code>"buildColgroup"</code>,
+                <code>"buildHeader"</code>, <code>"buildBody"</code>).
+              </td>
+            </tr>
+            <tr>
+              <td><code>instructions-type</code></td>
+              <td><code>Array&lt;{ type, key }&gt;</code></td>
+              <td>
+                Structured step array in <code>v7</code>–<code>v9</code> where each entry specifies
+                <code>"type": "single"</code> or <code>"type": "multi"</code> and its builder <code>"key"</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><code>options</code></td>
+              <td><code>object</code></td>
+              <td>
+                Used in <code>archive/src/v1/definitions.json</code> for optional blocks (<code>search</code>,
+                <code>serial</code>, <code>options</code>). In <code>v9</code>, those keys are expressed as
+                entries inside <code>instructions</code> and <code>instructions-type</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Catalog Inventory</span>
+      <h2>9 Control Families &amp; 24 Variations in <code>src/v9/definitions.json</code></h2>
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>table (7)</h3>
+          <span class="tag">headerOnly</span>
+          <span class="tag">simple</span>
+          <span class="tag">withFooter</span>
+          <span class="tag">bodyOnly</span>
+          <span class="tag">simpleSortable</span>
+          <span class="tag">full</span>
+          <span class="tag">simpleWithSearch</span>
+        </div>
+        <div class="subcard">
+          <h3>select (2)</h3>
+          <span class="tag">simple</span>
+          <span class="tag">optionsOnly</span>
+        </div>
+        <div class="subcard">
+          <h3>dataList (1)</h3>
+          <span class="tag">simple</span>
+        </div>
+        <div class="subcard">
+          <h3>searchInput (1)</h3>
+          <span class="tag">simple</span>
+        </div>
+        <div class="subcard">
+          <h3>form (1)</h3>
+          <span class="tag">simple</span>
+        </div>
+        <div class="subcard">
+          <h3>accordion (2)</h3>
+          <span class="tag">simple</span>
+          <span class="tag">flush</span>
+        </div>
+        <div class="subcard">
+          <h3>card (4)</h3>
+          <span class="tag">simple</span>
+          <span class="tag">withHeader</span>
+          <span class="tag">withFooter</span>
+          <span class="tag">imageTop</span>
+        </div>
+        <div class="subcard">
+          <h3>list (3)</h3>
+          <span class="tag">simple</span>
+          <span class="tag">group</span>
+          <span class="tag">ordered</span>
+        </div>
+        <div class="subcard">
+          <h3>menu (3)</h3>
+          <span class="tag">simple</span>
+          <span class="tag">cards</span>
+          <span class="tag">bs5</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="../index.html">← Back to Home</a>
+      <a href="./how-it-works.html">Next: How It Works →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V2</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./examples.html">Examples</a>
+        <a href="./how-to-use.html">Ways to Use</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a href="../../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
