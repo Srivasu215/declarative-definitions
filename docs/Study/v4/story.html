@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story — declarative-definitions (Study V4)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="lp-braces">{<span>ks</span>}</span>
+        <div class="lp-brand-text">
+          <span>declarative</span>
+          <span>definitions</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./story.html">Story</a>
+        <a href="./pages/base.html">Base</a>
+        <a href="./pages/instruction-type.html">Instruction Type</a>
+        <a href="./pages/options.html">Options</a>
+        <a href="./pages/usage.html">Usage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <article class="launchpad-canvas" style="padding: 28px 34px;">
+      <span class="eyebrow" style="color: #147e72; margin-bottom: 6px;">Storyline · src/v9 (v1.9.1)</span>
+      <h1>
+        How a Control Is Described: <span style="color: #0b7ef0;">Base, Instruction Type &amp; Options</span>
+      </h1>
+
+      <p>
+        In <strong>declarative-definitions</strong>, every UI control—such as a table, select, form, or card—is
+        saved as a short JSON recipe inside <code>src/v9/definitions.json</code>. Instead of writing HTML and
+        JavaScript manually for each screen, a definition simply names three things:
+      </p>
+
+      <div
+        style="margin: 16px 0; padding: 16px 20px; background: #ffffff; border: 1px solid #d1ede4; border-radius: 12px;">
+        <h2 style="color: #0b7ef0; margin-bottom: 6px;">1. Base (<code>baseFromSpec</code>)</h2>
+        <p style="margin-bottom: 8px;">
+          The starting empty shell of the control. It points to a ready-made layout in
+          <code>declarative-spec</code>—for example <code>tableSimple</code>, <code>tableWithFooter</code>,
+          <code>selectBase</code>, or <code>cardWithFooter</code>—so the builder has a clean structure to begin
+          with.
+        </p>
+        <a class="small" href="./pages/base.html">Open Base details →</a>
+      </div>
+
+      <div
+        style="margin: 16px 0; padding: 16px 20px; background: #ffffff; border: 1px solid #d1ede4; border-radius: 12px;">
+        <h2 style="color: #147e72; margin-bottom: 6px;">2. Instruction Type (<code>instructions-type</code>)</h2>
+        <p style="margin-bottom: 8px;">
+          The step-by-step instructions that fill the base with columns, headers, rows, or items. Each step in
+          <code>src/v9/definitions.json</code> marks its type as <code>"single"</code> (one action, like
+          <code>buildHeader</code>) or <code>"multi"</code> (a combined action, like
+          <code>card-with-footer</code>).
+        </p>
+        <a class="small" href="./pages/instruction-type.html">Open Instruction Type details →</a>
+      </div>
+
+      <div
+        style="margin: 16px 0; padding: 16px 20px; background: #ffffff; border: 1px solid #d1ede4; border-radius: 12px;">
+        <h2 style="color: #141918; margin-bottom: 6px;">3. Options</h2>
+        <p style="margin-bottom: 8px;">
+          The optional extras added on top of a control, such as a search box, serial numbers, or edit buttons.
+          They appear as <code>options</code> in <code>README.md</code> and as option steps like
+          <code>options-search</code> and <code>set-serial</code> in <code>src/v9/definitions.json</code>.
+        </p>
+        <a class="small" href="./pages/options.html">Open Options details →</a>
+      </div>
+
+      <div class="pager" style="border-top-color: #d1ede4; margin-top: 20px; padding-top: 14px;">
+        <a href="./index.html">← Back to Home</a>
+        <a href="./pages/base.html">Next: Base →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V4</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./pages/base.html">Base</a>
+        <a href="./pages/instruction-type.html">Instruction Type</a>
+        <a href="./pages/options.html">Options</a>
+        <a href="./pages/usage.html">Usage</a>
+        <a href="../../monaco/index.html">Monaco</a>
+        <a href="../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
