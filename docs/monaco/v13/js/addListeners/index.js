@@ -12,7 +12,7 @@ const showSubKeysButton = (editorInstances) => {
 
     renderButton.addEventListener("click", () => {
         const select = document.getElementById("mainKeySelect");
-        const specJson = JSON.parse(editorInstances?.definitions?.value);
+        const specJson = JSON.parse(editorInstances?.definitions?.getValue());
         const mainKeyJson = specJson[select.value];
 
         showSubKeys(mainKeyJson);
@@ -26,13 +26,10 @@ const showDefinitionsButton = (editorInstances) => {
 
     renderButton.addEventListener("click", () => {
         const subKey = document.getElementById("subKeySelect");
-        console.log("subKey :", subKey);
 
-        const specJson = JSON.parse(editorInstances?.definitions?.value);
-        console.log("specJson :", specJson);
+        const specJson = JSON.parse(editorInstances?.definitions?.getValue());
 
         const toShowDefinition = specJson[subKey.value];
-        console.log("toShowDefinition :", toShowDefinition);
 
         editorInstances.definitions.setValue(JSON.stringify(toShowDefinition, null, 2));
         // showSubKeys(mainKeyJson);

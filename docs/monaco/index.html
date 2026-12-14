@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +13,7 @@
       gap: 20px;
       margin-top: 30px;
     }
+
     .version-card {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -20,17 +22,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
       text-decoration: none;
       color: inherit;
     }
+
     .version-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow);
       border-color: var(--green);
       text-decoration: none;
     }
+
     .version-badge {
       display: inline-block;
       align-self: flex-start;
@@ -42,19 +46,50 @@
       border-radius: 99px;
       margin-bottom: 14px;
     }
-    .badge-v1 { background: #e2e8f0; color: #475569; }
-    .badge-v2 { background: #e0f2fe; color: #0369a1; }
-    .badge-v3 { background: #e0e7ff; color: #4338ca; }
-    .badge-v4 { background: #fef3c7; color: #b45309; }
-    .badge-v5 { background: var(--mint); color: var(--green); border: 1px solid #cce5d1; }
-    .badge-v6 { background: #fce7f3; color: #9d174d; }
-    .badge-v7 { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
+
+    .badge-v1 {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .badge-v2 {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-v3 {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .badge-v4 {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-v5 {
+      background: var(--mint);
+      color: var(--green);
+      border: 1px solid #cce5d1;
+    }
+
+    .badge-v6 {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .badge-v7 {
+      background: #ede9fe;
+      color: #6d28d9;
+      border: 1px solid #c4b5fd;
+    }
 
     .version-card h3 {
       margin: 0 0 10px 0;
       font-size: 20px;
       color: var(--ink);
     }
+
     .version-card p {
       font-size: 14px;
       line-height: 1.6;
@@ -62,6 +97,7 @@
       margin: 0 0 20px 0;
       flex: 1;
     }
+
     .version-footer {
       display: flex;
       align-items: center;
@@ -72,6 +108,7 @@
       font-weight: 700;
       color: var(--green);
     }
+
     .pill {
       font-size: 11px;
       color: var(--muted);
@@ -80,6 +117,7 @@
     }
   </style>
 </head>
+
 <body>
   <header class="top">
     <div class="topin">
@@ -87,15 +125,18 @@
       <nav class="toplinks">
         <a href="../index.html">← Story Home</a>
         <a href="./v7/index.html" class="highlight">Launch V7 (Latest) ↗</a>
-        <a class="icon-link" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
+        <a class="icon-link" href="https://github.com/keshavsoft/declarative-definitions" target="_blank"
+          rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">
           <svg width="18" height="18" viewBox="0 0 16 16" fill="#181717" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
           </svg>
         </a>
-        <a class="icon-link" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer" aria-label="npm package" title="npm">
+        <a class="icon-link" href="https://www.npmjs.com/package/declarative-definitions" target="_blank"
+          rel="noopener noreferrer" aria-label="npm package" title="npm">
           <svg width="36" height="14" viewBox="0 0 18 7" aria-hidden="true">
-            <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z"/>
-            <path fill="#fff" d="M1 5h2V2h1v3h1V1H1v4zm5-4v5h2V5h2V1H6zm3 3H8V2h1v2zM11 1v4h2V2h1v3h1V2h1v3h1V1h-6z"/>
+            <path fill="#CB3837" d="M0 0h18v6H9v1H5V6H0z" />
+            <path fill="#fff" d="M1 5h2V2h1v3h1V1H1v4zm5-4v5h2V5h2V1H6zm3 3H8V2h1v2zM11 1v4h2V2h1v3h1V2h1v3h1V1h-6z" />
           </svg>
         </a>
       </nav>
@@ -107,7 +148,8 @@
       <span class="hero-note">Evolution of the Monaco Explorers</span>
       <div class="eyebrow" style="margin-top:24px">7 Generations · One Shared Mission</div>
       <h1>From Storybook Tours<br><span class="highlight">to Developer Precision.</span></h1>
-      <p class="lead">Each version of the Monaco Explorer represents a progressive refinement—starting from guided storytelling walkthroughs and evolving toward an ultra-fast, minimalist developer instrument.</p>
+      <p class="lead">Each version of the Monaco Explorer represents a progressive refinement—starting from guided
+        storytelling walkthroughs and evolving toward an ultra-fast, minimalist developer instrument.</p>
     </section>
 
     <div class="version-grid">
@@ -116,7 +158,8 @@
         <div>
           <span class="version-badge badge-v1">Version 1</span>
           <h3>V1 · The Classic Studio</h3>
-          <p>The foundational proof-of-concept. A full-screen IDE interface that presents raw definitions alongside file tabs, testing how Monaco mounts within the browser environment.</p>
+          <p>The foundational proof-of-concept. A full-screen IDE interface that presents raw definitions alongside file
+            tabs, testing how Monaco mounts within the browser environment.</p>
         </div>
         <div class="version-footer">
           <span>Open V1 Studio →</span>
@@ -129,7 +172,8 @@
         <div>
           <span class="version-badge badge-v2">Version 2</span>
           <h3>V2 · Filter & Hierarchy</h3>
-          <p>Introduced tree navigation and fast filtering. Allowed developers to discover how controls relate to variations without scrolling through the monolithic schema.</p>
+          <p>Introduced tree navigation and fast filtering. Allowed developers to discover how controls relate to
+            variations without scrolling through the monolithic schema.</p>
         </div>
         <div class="version-footer">
           <span>Open V2 Studio →</span>
@@ -142,7 +186,8 @@
         <div>
           <span class="version-badge badge-v3">Version 3</span>
           <h3>V3 · 3-Step Story Discovery</h3>
-          <p>Architectured around our declarative <code>dom-primitive-bindings</code> v8 engine. Guides the developer through 3 cascading steps: Control Type → Variation → Contract Part with real-time story cards.</p>
+          <p>Architectured around our declarative <code>dom-primitive-bindings</code> v8 engine. Guides the developer
+            through 3 cascading steps: Control Type → Variation → Contract Part with real-time story cards.</p>
         </div>
         <div class="version-footer">
           <span>Open V3 Studio →</span>
@@ -155,7 +200,9 @@
         <div>
           <span class="version-badge badge-v4">Version 4</span>
           <h3>V4 · Dynamic Bundler Loader</h3>
-          <p>Transitioned from static local JSON requests to dynamically importing the live production bundle <code>dist/v1/min.js</code> straight from GitHub Pages with zero-latency ESM import.</p>
+          <p>Transitioned from static local JSON requests to dynamically importing the live production bundle
+            <code>dist/v1/min.js</code> straight from GitHub Pages with zero-latency ESM import.
+          </p>
         </div>
         <div class="version-footer">
           <span>Open V4 Studio →</span>
@@ -168,9 +215,11 @@
         <div>
           <span class="version-badge badge-v5">Version 5</span>
           <h3>V5 · Minimalist Developer Hub</h3>
-          <p>Stripped away all marketing headers, story cards, and visual distractions. Retains only the ultra-fast cascaded dropdowns and full-screen Monaco canvas for raw productivity.</p>
+          <p>Stripped away all marketing headers, story cards, and visual distractions. Retains only the ultra-fast
+            cascaded dropdowns and full-screen Monaco canvas for raw productivity.</p>
         </div>
-        <div class="version-footer" style="display: flex; gap: 10px; align-items: center; justify-content: space-between;">
+        <div class="version-footer"
+          style="display: flex; gap: 10px; align-items: center; justify-content: space-between;">
           <div style="display: flex; gap: 14px;">
             <a href="./v5/index.html" style="font-weight: 800; color: var(--green);">Launch Studio →</a>
             <a href="./v5/story.html" style="font-weight: 600; color: #0284c7;">Read Story ↗</a>
@@ -184,7 +233,10 @@
         <div>
           <span class="version-badge badge-v6">Version 6</span>
           <h3>V6 · Spec Studio</h3>
-          <p>Dual-tab spec explorer: Tab 1 selects a <strong>Spec Element</strong> and <strong>Variation</strong> to inspect <code>spec.json</code> in Monaco, Tab 2 previews the compiled DOM live via <code>BroadcastChannel</code>.</p>
+          <p>Dual-tab spec explorer: Tab 1 selects a <strong>Spec Element</strong> and <strong>Variation</strong> to
+            inspect <code>spec.json</code> in Monaco, Tab 2 previews the compiled DOM live via
+            <code>BroadcastChannel</code>.
+          </p>
         </div>
         <div class="version-footer">
           <span>Open V6 Studio →</span>
@@ -197,9 +249,12 @@
         <div>
           <span class="version-badge badge-v7">Version 7 · Current</span>
           <h3>V7 · Tier 4 Definitions</h3>
-          <p>Drills into <code>definitions.json</code> — pure <code>baseFromSpec</code> + <code>instructions</code>. Select a <strong>Control Type</strong> and <strong>Variation</strong> in Tab 1; Tab 2 renders mutations live via <code>json-renderers-run-instructions</code>.</p>
+          <p>Drills into <code>definitions.json</code> — pure <code>baseFromSpec</code> + <code>instructions</code>.
+            Select a <strong>Control Type</strong> and <strong>Variation</strong> in Tab 1; Tab 2 renders mutations live
+            via <code>json-renderers-run-instructions</code>.</p>
         </div>
-        <div class="version-footer" style="display: flex; gap: 10px; align-items: center; justify-content: space-between;">
+        <div class="version-footer"
+          style="display: flex; gap: 10px; align-items: center; justify-content: space-between;">
           <div style="display: flex; gap: 14px;">
             <a href="./v7/index.html" style="font-weight: 800; color: #6d28d9;">Launch Studio →</a>
           </div>
@@ -207,10 +262,30 @@
         </div>
       </div>
 
+
+      <!-- V13 -->
+      <div class="version-card" style="border-color: #c4b5fd; background: #faf9ff;">
+        <div>
+          <span class="version-badge badge-v7">Version 7 · Current</span>
+          <h3>V13 · 3 tabs</h3>
+          <p>Drills into <code>definitions.json</code> — pure <code>baseFromSpec</code> + <code>instructions</code>.
+            Select a <strong>Control Type</strong> and <strong>Variation</strong> in Tab 1; Tab 2 renders mutations live
+            via <code>json-renderers-run-instructions</code>.</p>
+        </div>
+        <div class="version-footer"
+          style="display: flex; gap: 10px; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: 14px;">
+            <a href="./v13/index.html" style="font-weight: 800; color: #6d28d9;">Launch Studio →</a>
+          </div>
+          <span class="pill">/monaco/v13/</span>
+        </div>
+      </div>
     </div><!-- /version-grid -->
 
     <div class="callout" style="margin-top: 40px;">
-      <strong>Architectural Takeaway:</strong> Whether you prefer the narrative guidance of <strong>V3</strong>, the no-nonsense speed of <strong>V5</strong>, or the dual-tab live rendering of <strong>V7</strong>, all versions read from the exact same single source of truth: our declarative definitions blueprint.
+      <strong>Architectural Takeaway:</strong> Whether you prefer the narrative guidance of <strong>V3</strong>, the
+      no-nonsense speed of <strong>V5</strong>, or the dual-tab live rendering of <strong>V7</strong>, all versions read
+      from the exact same single source of truth: our declarative definitions blueprint.
     </div>
   </main>
 
@@ -218,4 +293,5 @@
     KeshavSoft · declarative-definitions · <a href="../index.html">Back to Documentation</a>
   </footer>
 </body>
+
 </html>
