@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instruction Type (instructions-type) — declarative-definitions (Study V4)</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="lp-braces">{<span>ks</span>}</span>
+        <div class="lp-brand-text">
+          <span>declarative</span>
+          <span>definitions</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./base.html">Base</a>
+        <a class="active" href="./instruction-type.html">Instruction Type</a>
+        <a href="./options.html">Options</a>
+        <a href="./usage.html">Usage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="eyebrow" style="color: #0b7ef0; margin-bottom: 6px;">Pillar 02 · Instruction Type (v9)</span>
+      <h1><span class="highlight">instructions</span> &amp; <span class="highlight">instructions-type</span></h1>
+      <p class="lead">
+        In <code>src/v9/definitions.json</code>, <code>instructions-type</code> lists each build step as
+        <code>"single"</code> or <code>"multi"</code> so the step runner knows how to execute it.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Step Modes in src/v9/definitions.json</span>
+      <h2><code>"type": "single"</code> vs. <code>"type": "multi"</code></h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3><code>"type": "single"</code></h3>
+          <p class="small muted">
+            Runs a single builder key against the cloned base spec—for example <code>buildColgroup</code>,
+            <code>buildHeader</code>, <code>buildHeaderClickable</code>, <code>buildBody</code>,
+            <code>buildFooter</code>, <code>buildSelectWithOptions</code>, or <code>buildHeaderNavItems</code>.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3><code>"type": "multi"</code></h3>
+          <p class="small muted">
+            Runs a composite multi-step builder key—for example <code>card-with-footer</code> in
+            <code>card.withFooter</code>, or <code>set-serial</code>, <code>options-show-button</code>, and
+            <code>options-show-edit-button</code> in <code>table.full</code>.
+          </p>
+        </div>
+      </div>
+
+      <pre><code>// table.simpleSortable vs. card.withFooter in src/v9/definitions.json
+"simpleSortable": {
+  "baseFromSpec": "tableSimple",
+  "instructions": ["buildColgroup", "buildHeaderClickable", "buildBody"],
+  "instructions-type": [
+    { "type": "single", "key": "buildColgroup" },
+    { "type": "single", "key": "buildHeaderClickable" },
+    { "type": "single", "key": "buildBody" }
+  ]
+},
+"withFooter": {
+  "baseFromSpec": "cardWithFooter",
+  "instructions": ["buildCardHeader", "buildCardBody", "buildCardFooter"],
+  "instructions-type": [
+    { "type": "multi", "key": "card-with-footer" }
+  ]
+}</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Execution in samples/v9/</span>
+      <h2>Running <code>instructions-type</code> With <code>runInstructions</code></h2>
+      <p>
+        In <code>samples/v9/withFooter/index.js</code>, the step runner receives the cloned base spec, the
+        definition's <code>instructions-type</code> array, and runtime <code>{ columns, data }</code>:
+      </p>
+      <pre><code>const localBase = structuredClone(spec?.tableWithFooter);
+const instructions = definitions?.table?.simpleWithSearch["instructions-type"];
+
+const result = window.ks.jsonRenderers.runInstructions.steps.runInstructions({
+  instructions,
+  base: localBase,
+  data: { columns, data },
+  showLog: true
+});
+
+window.ks.jsonToDom.appendToDom({
+  jsonSpec: result,
+  targetHtmlId: "dom-render-container",
+  appendPosition: "replace",
+  showLog: false
+});</code></pre>
+    </section>
+
+    <div class="pager">
+      <a href="./base.html">← Previous: Base</a>
+      <a href="./options.html">Next: Options →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V4</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./base.html">Base</a>
+        <a href="./instruction-type.html">Instruction Type</a>
+        <a href="./options.html">Options</a>
+        <a href="./usage.html">Usage</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a href="../../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

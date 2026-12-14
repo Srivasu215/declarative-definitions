@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base (baseFromSpec) — declarative-definitions (Study V4)</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="lp-braces">{<span>ks</span>}</span>
+        <div class="lp-brand-text">
+          <span>declarative</span>
+          <span>definitions</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a class="active" href="./base.html">Base</a>
+        <a href="./instruction-type.html">Instruction Type</a>
+        <a href="./options.html">Options</a>
+        <a href="./usage.html">Usage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="eyebrow" style="color: #0b7ef0; margin-bottom: 6px;">Pillar 01 · Base (baseFromSpec)</span>
+      <h1>Base in <span class="highlight">src/v9/definitions.json</span></h1>
+      <p class="lead">
+        <code>baseFromSpec</code> names the starting layout from <code>declarative-spec</code> that is cloned
+        before any build steps run.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">How Base Works</span>
+      <h2>Two Levels + One Starting Spec</h2>
+      <p>
+        In <code>src/v9/definitions.json</code>, definitions are grouped by <strong>Control Family</strong>
+        (9 families) and <strong>Variation</strong> (24 blueprints). Inside each variation,
+        <code>baseFromSpec</code> identifies which skeleton to clone via <code>structuredClone(spec[baseFromSpec])</code>:
+      </p>
+      <pre><code>// Example from src/v9/definitions.json
+"table": {
+  "bodyOnly": {
+    "baseFromSpec": "tableBodyOnly",
+    "instructions": ["buildBody"],
+    "instructions-type": [{ "type": "single", "key": "buildBody" }]
+  }
+}</code></pre>
+      <p class="small muted">
+        Notice that <code>searchInput.simple</code> uses <code>"baseFromSpec": "searchInputBase"</code> with an
+        empty <code>instructions</code> array—the base spec itself provides the complete starting shell.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Complete v9 Reference</span>
+      <h2>All 24 <code>baseFromSpec</code> Mappings in <code>src/v9/definitions.json</code></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Control Family</th>
+              <th>Variation</th>
+              <th><code>baseFromSpec</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>table</code></td><td><code>headerOnly</code></td><td><code>tableHeaderOnly</code></td></tr>
+            <tr><td><code>table</code></td><td><code>simple</code>, <code>simpleSortable</code>, <code>simpleWithSearch</code></td><td><code>tableSimple</code></td></tr>
+            <tr><td><code>table</code></td><td><code>withFooter</code>, <code>full</code></td><td><code>tableWithFooter</code></td></tr>
+            <tr><td><code>table</code></td><td><code>bodyOnly</code></td><td><code>tableBodyOnly</code></td></tr>
+            <tr><td><code>select</code></td><td><code>simple</code> / <code>optionsOnly</code></td><td><code>selectBase</code> / <code>selectOptionsOnlyBase</code></td></tr>
+            <tr><td><code>dataList</code></td><td><code>simple</code></td><td><code>dataListSimple</code></td></tr>
+            <tr><td><code>searchInput</code></td><td><code>simple</code></td><td><code>searchInputBase</code></td></tr>
+            <tr><td><code>form</code></td><td><code>simple</code></td><td><code>formSimple</code></td></tr>
+            <tr><td><code>accordion</code></td><td><code>simple</code> / <code>flush</code></td><td><code>accordionSimple</code> / <code>accordionFlush</code></td></tr>
+            <tr><td><code>card</code></td><td><code>simple</code> / <code>withHeader</code> / <code>withFooter</code> / <code>imageTop</code></td><td><code>cardSimple</code> / <code>cardWithHeader</code> / <code>cardWithFooter</code> / <code>cardImageTop</code></td></tr>
+            <tr><td><code>list</code></td><td><code>simple</code> / <code>group</code> / <code>ordered</code></td><td><code>listSimple</code> / <code>listGroup</code> / <code>listOrdered</code></td></tr>
+            <tr><td><code>menu</code></td><td><code>simple</code> / <code>cards</code> / <code>bs5</code></td><td><code>menuSimple</code> / <code>menuCardsBase</code> / <code>headerBase</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="../story.html">← Back to Story</a>
+      <a href="./instruction-type.html">Next: Instruction Type →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V4</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./base.html">Base</a>
+        <a href="./instruction-type.html">Instruction Type</a>
+        <a href="./options.html">Options</a>
+        <a href="./usage.html">Usage</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a href="../../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
