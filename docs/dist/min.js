@@ -219,14 +219,24 @@ var e = {
 		instructions: [],
 		"instructions-type": []
 	} },
-	form: { simple: {
-		baseFromSpec: "formSimple",
-		instructions: ["buildFormField"],
-		"instructions-type": [{
-			type: "single",
-			key: "buildFormField"
-		}]
-	} },
+	form: {
+		simple: {
+			baseFromSpec: "formSimple",
+			instructions: ["buildFormField"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildFormField"
+			}]
+		},
+		simpleWithForm: {
+			baseFromSpec: "formSimpleWithForm",
+			instructions: ["buildFormField"],
+			"instructions-type": [{
+				type: "single",
+				key: "buildFormField"
+			}]
+		}
+	},
 	accordion: {
 		simple: {
 			baseFromSpec: "accordionSimple",
