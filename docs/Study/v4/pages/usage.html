@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repository Usage — declarative-definitions (Study V4)</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="lp-braces">{<span>ks</span>}</span>
+        <div class="lp-brand-text">
+          <span>declarative</span>
+          <span>definitions</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./base.html">Base</a>
+        <a href="./instruction-type.html">Instruction Type</a>
+        <a href="./options.html">Options</a>
+        <a class="active" href="./usage.html">Usage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="hero">
+      <span class="eyebrow" style="color: #0b7ef0; margin-bottom: 6px;">Repository Usage · v1.9.1</span>
+      <h1>Using <span class="highlight">declarative-definitions</span></h1>
+      <p class="lead">
+        Ways to load and use this package via npm, raw JSON, browser globals, or Monaco Studio.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">1 · npm &amp; ES Modules (src/index.js)</span>
+      <h2>Import Definitions &amp; Metadata</h2>
+      <p>
+        <code>src/index.js</code> re-exports <code>src/v9/index.js</code>, which loads
+        <code>src/v9/definitions.json</code>, exports <code>meta</code>
+        (<code>{ name: "declarative-definitions", version: "1.9.1" }</code>), and invokes
+        <code>registerGlobal(definitions)</code>:
+      </p>
+      <pre><code>npm install declarative-definitions</code></pre>
+      <pre><code>import definitions, { meta } from "declarative-definitions";
+
+console.log(meta.version); // "1.9.1"
+console.log(definitions.table.simple);</code></pre>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">2 · Direct JSON &amp; Browser Global</span>
+      <h2>Static JSON or <code>globalThis.ks.declarative.definitions</code></h2>
+      <pre><code>// Direct JSON import from synced docs/json/v9/
+import definitions from "https://keshavsoft.github.io/declarative-definitions/json/v9/definitions.json" with { type: "json" };
+
+// Or load docs/dist/v9/min.js and read the registered global:
+const { meta, data } = globalThis.ks.declarative.definitions;</code></pre>
+      <p class="small muted">
+        Running <code>npm run build:json</code> executes <code>scripts/sync-latest-json.mjs</code> to copy the
+        latest <code>src/v9/*.json</code> files into <code>docs/json/v9/</code>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">3 · Interactive Explorer</span>
+      <h2>Inspect Live Definitions in Monaco Studio</h2>
+      <p>
+        Open <a href="../../../monaco/index.html">Monaco Studio</a> to inspect, edit, and compare definition
+        versions across <code>v1</code>–<code>v12</code>.
+      </p>
+    </section>
+
+    <div class="pager">
+      <a href="./options.html">← Previous: Options</a>
+      <a href="../index.html">Back to Home ↑</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V4</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../story.html">Story</a>
+        <a href="./base.html">Base</a>
+        <a href="./instruction-type.html">Instruction Type</a>
+        <a href="./options.html">Options</a>
+        <a href="./usage.html">Usage</a>
+        <a href="../../../monaco/index.html">Monaco</a>
+        <a href="../../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
