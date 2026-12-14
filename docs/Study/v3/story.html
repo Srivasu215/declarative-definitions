@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repository Storyline — declarative-definitions (Study V3)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-icon">{}</span>
+        <span>declarative-definitions</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./story.html">Story</a>
+        <a href="./pages/what-is-declarative-definition.html">What Is It</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./pages/examples.html">Examples</a>
+        <a href="./pages/how-to-use.html">Ways to Use</a>
+        <a href="../../monaco/index.html">Monaco</a>
+        <a class="nav-pill" href="https://github.com/keshavsoft/declarative-definitions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-pill" href="https://www.npmjs.com/package/declarative-definitions" target="_blank" rel="noopener noreferrer">npm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section class="panel">
+      <span class="eyebrow">README.md &amp; src/v9 · Storyline</span>
+      <h1>The Three Pillars of a <span class="highlight">Declarative Definition</span></h1>
+      <p>
+        In <strong>declarative-definitions</strong> (latest version <code>src/v9</code>, package
+        <code>1.9.1</code>), every component contract is built around three core pieces described across
+        <code>README.md</code> and <code>src/v9/definitions.json</code>: <strong>Base</strong>,
+        <strong>Instruction Type</strong>, and <strong>Options</strong>.
+      </p>
+
+      <div class="flow">
+        <div class="step">
+          <span class="num">01 · Base</span>
+          <b>baseFromSpec</b>
+          <span class="small muted">Starting base spec key (e.g. <code>tableSimple</code>, <code>tableWithFooter</code>).</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">02 · Instruction Type</span>
+          <b>instructions-type</b>
+          <span class="small muted">Ordered <code>single</code> and <code>multi</code> builder steps in <code>v9</code>.</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <span class="num">03 · Options</span>
+          <b>options / option steps</b>
+          <span class="small muted">Search frame, serial root, and action buttons (<code>README.md</code> &amp; <code>v9</code>).</span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>1. Base (<code>baseFromSpec</code>)</h3>
+          <p class="small muted">
+            Names the starting JSON specification from <code>declarative-spec</code>—for example
+            <code>tableHeaderOnly</code>, <code>tableSimple</code>, <code>tableWithFooter</code>,
+            <code>selectBase</code>, or <code>cardWithFooter</code>.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>2. Instruction Type (<code>instructions-type</code>)</h3>
+          <p class="small muted">
+            In <code>src/v9/definitions.json</code>, each step alongside <code>instructions</code> carries an
+            explicit <code>type</code> (<code>"single"</code> or <code>"multi"</code>) and <code>key</code>
+            (such as <code>buildColgroup</code>, <code>buildHeader</code>, or <code>set-serial</code>) for the
+            steps runner.
+          </p>
+        </div>
+        <div class="subcard">
+          <h3>3. Options (<code>options</code> &amp; option keys)</h3>
+          <p class="small muted">
+            <code>README.md</code> defines plug-and-play <code>options</code> for search frames, serial
+            numbering, and action buttons; in <code>src/v9/definitions.json</code>, variations like
+            <code>table.simpleWithSearch</code> and <code>table.full</code> include option steps such as
+            <code>options-search</code>, <code>set-serial</code>, and <code>options-show-button</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Repository Snapshot · Latest v9</span>
+      <h2>From <code>src/v9/definitions.json</code> to Consumers</h2>
+      <p>
+        <code>src/index.js</code> exports <code>src/v9/index.js</code> as the latest version, registering
+        <code>globalThis.ks.declarative.definitions</code> with 9 control families and 24 blueprints
+        (<code>table</code>, <code>select</code>, <code>dataList</code>, <code>searchInput</code>,
+        <code>form</code>, <code>accordion</code>, <code>card</code>, <code>list</code>, <code>menu</code>),
+        synced to <code>docs/json/v9/definitions.json</code> by <code>scripts/sync-latest-json.mjs</code>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <span class="eyebrow">Study V3 Pages</span>
+      <h2>Continue Reading</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>What Is It</h3>
+          <p class="small muted">Control families, variations, and the Base / Instruction Type / Options contract keys.</p>
+          <p style="margin-top: 10px;"><a href="./pages/what-is-declarative-definition.html">Open Page →</a></p>
+        </div>
+        <div class="subcard">
+          <h3>How It Works</h3>
+          <p class="small muted"><code>src/v9/index.js</code> registration, <code>single</code>/<code>multi</code> steps, and JSON sync.</p>
+          <p style="margin-top: 10px;"><a href="./pages/how-it-works.html">Open Page →</a></p>
+        </div>
+        <div class="subcard">
+          <h3>Examples</h3>
+          <p class="small muted">Real JSON definitions from <code>src/v9/definitions.json</code> and <code>samples/v9/withFooter/</code>.</p>
+          <p style="margin-top: 10px;"><a href="./pages/examples.html">Open Page →</a></p>
+        </div>
+        <div class="subcard">
+          <h3>Ways to Use</h3>
+          <p class="small muted">npm ESM imports, raw JSON imports, browser globals, step runner, and Monaco Studio.</p>
+          <p style="margin-top: 10px;"><a href="./pages/how-to-use.html">Open Page →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="./index.html">← Back to Home</a>
+      <a href="./pages/what-is-declarative-definition.html">Next: What Is It →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>declarative-definitions · Study V3</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./pages/what-is-declarative-definition.html">What Is It</a>
+        <a href="./pages/how-it-works.html">How It Works</a>
+        <a href="./pages/examples.html">Examples</a>
+        <a href="./pages/how-to-use.html">Ways to Use</a>
+        <a href="../../monaco/index.html">Monaco</a>
+        <a href="../index.html">Study Versions</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
