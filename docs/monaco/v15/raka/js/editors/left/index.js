@@ -1,5 +1,5 @@
 import MonacoEditor from '../../../monaco/MonacoEditor.js';
-import definitions from 'https://keshavsoft.github.io/declarative-definitions/json/v10/definitions.json' with {type: 'json'};
+import definitions from 'https://keshavsoft.github.io/declarative-definitions/json/v11/definitions.json' with {type: 'json'};
 
 const definitionsEditor = new MonacoEditor({
     elementId: 'definitionsEditor',

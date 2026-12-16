@@ -20,12 +20,8 @@ const start = async () => {
 
         addListeners(editorInstances);
     } catch (error) {
-        const statusElement = document.getElementById('status');
-        if (statusElement) {
-            statusElement.textContent = `Unable to initialize Monaco: ${error.message}`;
-        }
         console.error(error);
     };
 };
 
-start();
+start().then();

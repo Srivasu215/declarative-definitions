@@ -2,12 +2,12 @@ import leftEditor from './left/index.js';
 import columnsEditor from './columns/index.js';
 
 const startFunc = async () => {
-    const [definitions, columns] = await Promise.all([
+    const [definitions, selectedJson] = await Promise.all([
         leftEditor(),
         columnsEditor()
     ]);
 
-    return { definitions, columns };
+    return { definitions, selectedJson };
 };
 
 export default startFunc;

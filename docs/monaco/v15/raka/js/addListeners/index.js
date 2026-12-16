@@ -17,7 +17,7 @@ const showSubKeysButton = (editorInstances) => {
 
         showSubKeys(mainKeyJson);
 
-        editorInstances.definitions.setValue(JSON.stringify(mainKeyJson));
+        editorInstances.selectedJson.setValue(JSON.stringify(mainKeyJson, null, 2));
     });
 };
 
@@ -27,11 +27,11 @@ const showDefinitionsButton = (editorInstances) => {
     renderButton.addEventListener("click", () => {
         const subKey = document.getElementById("subKeySelect");
 
-        const specJson = JSON.parse(editorInstances?.definitions?.getValue());
+        const specJson = JSON.parse(editorInstances?.selectedJson?.getValue());
 
         const toShowDefinition = specJson[subKey.value];
 
-        editorInstances.definitions.setValue(JSON.stringify(toShowDefinition, null, 2));
+        editorInstances.selectedJson.setValue(JSON.stringify(toShowDefinition, null, 2));
         // showSubKeys(mainKeyJson);
     });
 };
