@@ -346,11 +346,18 @@ var e = {
 				type: "single",
 				key: "buildHeaderNavItems"
 			}]
+		},
+		bs5Responsive: {
+			baseFromSpec: "headerBaseResponsive",
+			"instructions-type": [{
+				type: "single",
+				key: "buildHeaderNavItemTemplateResponsive"
+			}]
 		}
 	}
 }, t = {
 	name: "declarative-definitions",
-	version: "1.9.1"
+	version: "1.11.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.definitions = {
 		meta: t,
