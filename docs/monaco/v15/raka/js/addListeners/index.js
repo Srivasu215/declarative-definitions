@@ -7,12 +7,15 @@ const showSubKeys = (inDefinition) => {
     });
 };
 
-let jFLocalToInputshowSelectedJsonId = (inValue) => {
+let jFLocalToInputshowSelectedJsonId = (inMainKey, inSubKey) => {
     let jVarLocalHtmlId = 'showSelectedJsonId';
     let jVarLocalshowSelectedJsonId = document.getElementById(jVarLocalHtmlId);
 
     if (jVarLocalshowSelectedJsonId === null === false) {
-        jVarLocalshowSelectedJsonId.innerHTML = inValue;
+        const parts = [inMainKey, inSubKey].filter(Boolean);
+        jVarLocalshowSelectedJsonId.innerHTML = parts
+            .map(part => `<span class="copy-key-label" role="button" tabindex="0" style="cursor: pointer;" title="Click to copy">${part}</span>`)
+            .join(' - ');
     };
 };
 
@@ -58,7 +61,7 @@ const showDefinitionsButton = (editorInstances) => {
         const selectedValue = jFLocalmainKeySelect();
         const subKeyValue = jFLocalsubKeySelect();
 
-        jFLocalToInputshowSelectedJsonId(`${selectedValue} - ${subKeyValue}`);
+        jFLocalToInputshowSelectedJsonId(selectedValue, subKeyValue);
 
         const specJson = JSON.parse(editorInstances?.selectedJson?.getValue());
 
@@ -83,10 +86,13 @@ const copyToClipboard = async (text, targetEl, feedbackText = "Copied!") => {
 };
 
 const copyHeadingLabelButton = () => {
-    const labelEl = document.getElementById("showSelectedJsonId");
-    if (!labelEl) return;
+    const containerEl = document.getElementById("showSelectedJsonId");
+    if (!containerEl) return;
 
-    labelEl.addEventListener("click", () => {
+    containerEl.addEventListener("click", (event) => {
+        const labelEl = event.target.closest(".copy-key-label");
+        if (!labelEl) return;
+
         copyToClipboard(labelEl.textContent.trim(), labelEl);
     });
 };
