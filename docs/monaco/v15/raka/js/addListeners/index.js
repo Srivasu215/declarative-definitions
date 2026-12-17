@@ -7,13 +7,25 @@ const showSubKeys = (inDefinition) => {
     });
 };
 
+let jFLocalToInputshowSelectedJsonId = (inValue) => {
+    let jVarLocalHtmlId = 'showSelectedJsonId';
+    let jVarLocalshowSelectedJsonId = document.getElementById(jVarLocalHtmlId);
+
+    if (jVarLocalshowSelectedJsonId === null === false) {
+        jVarLocalshowSelectedJsonId.innerHTML = inValue;
+    };
+};
+
 const showSubKeysButton = (editorInstances) => {
     const renderButton = document.getElementById("showSubKeysButtonId");
 
     renderButton.addEventListener("click", () => {
-        const select = document.getElementById("mainKeySelect");
+        const selectedValue = jFLocalmainKeySelect();
+
+        jFLocalToInputshowSelectedJsonId(selectedValue);
+
         const specJson = JSON.parse(editorInstances?.definitions?.getValue());
-        const mainKeyJson = specJson[select.value];
+        const mainKeyJson = specJson[selectedValue];
 
         showSubKeys(mainKeyJson);
 
@@ -21,15 +33,36 @@ const showSubKeysButton = (editorInstances) => {
     });
 };
 
+let jFLocalmainKeySelect = () => {
+    let jVarLocalmainKeySelect = 'mainKeySelect'
+    let jVarLocalHtmlId = document.getElementById(jVarLocalmainKeySelect);
+
+    if (jVarLocalHtmlId === null === false) {
+        return jVarLocalHtmlId.value.trim();
+    };
+};
+
+let jFLocalsubKeySelect = () => {
+    let jVarLocalsubKeySelect = 'subKeySelect'
+    let jVarLocalHtmlId = document.getElementById(jVarLocalsubKeySelect);
+
+    if (jVarLocalHtmlId === null === false) {
+        return jVarLocalHtmlId.value.trim();
+    };
+};
+
 const showDefinitionsButton = (editorInstances) => {
     const renderButton = document.getElementById("showDefinitionsButtonId");
 
     renderButton.addEventListener("click", () => {
-        const subKey = document.getElementById("subKeySelect");
+        const selectedValue = jFLocalmainKeySelect();
+        const subKeyValue = jFLocalsubKeySelect();
+
+        jFLocalToInputshowSelectedJsonId(`${selectedValue} - ${subKeyValue}`);
 
         const specJson = JSON.parse(editorInstances?.selectedJson?.getValue());
 
-        const toShowDefinition = specJson[subKey.value];
+        const toShowDefinition = specJson[subKeyValue];
 
         editorInstances.selectedJson.setValue(JSON.stringify(toShowDefinition, null, 2));
         // showSubKeys(mainKeyJson);

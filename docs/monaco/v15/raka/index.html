@@ -13,62 +13,50 @@
 </head>
 
 <body>
-    <main class="container-fluid p-3">
-        <div class="row">
-            <div class="col-6">
+    <main class="container-fluid p-3 d-flex flex-column vh-100">
+        <div class="row g-3 flex-grow-1 min-h-0">
+            <div class="col-6 d-flex min-h-0">
                 <div class="editor-card">
                     <div class="editor-controls">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="row g-3 align-items-center">
-                                    <div class="col-auto">
-                                        <label for="mainKeySelect" class="col-form-label">Main keys</label>
-                                    </div>
-                                    <div class="col-auto">
-                                        <select id="mainKeySelect" class="form-select"
-                                            aria-label="Choose a main definition key">
-                                            <option value="">Choose a key…</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-auto">
-                                        <button id="showSubKeysButtonId" class="btn btn-primary btn-sm"
-                                            type="button">show
-                                            sub
-                                            keys</button>
-                                    </div>
-                                </div>
-
+                        <div class="row g-2 align-items-center">
+                            <div class="col-auto">
+                                <label for="mainKeySelect" class="col-form-label">Main keys</label>
                             </div>
-                            <div class="col-12">
-
-                                <div class="row g-3 align-items-center">
-                                    <div class="col-auto">
-                                        <label for="subKeySelect" class="col-form-label">sub keys</label>
-                                    </div>
-                                    <div class="col-auto">
-                                        <select id="subKeySelect" class="form-select"
-                                            aria-label="Choose a main definition key">
-                                            <option value="">Choose a key…</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-auto">
-                                        <button id="showDefinitionsButtonId" class="btn btn-primary btn-sm"
-                                            type="button">show
-                                            definition</button>
-                                    </div>
-                                </div>
+                            <div class="col">
+                                <select id="mainKeySelect" class="form-select"
+                                    aria-label="Choose a main definition key">
+                                    <option value="">Choose a key…</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                <button id="showSubKeysButtonId" class="btn btn-primary btn-sm text-nowrap"
+                                    type="button">show sub keys</button>
                             </div>
                         </div>
 
+                        <div class="row g-2 align-items-center">
+                            <div class="col-auto">
+                                <label for="subKeySelect" class="col-form-label">sub keys</label>
+                            </div>
+                            <div class="col">
+                                <select id="subKeySelect" class="form-select" aria-label="Choose a sub definition key">
+                                    <option value="">Choose a key…</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                <button id="showDefinitionsButtonId" class="btn btn-primary btn-sm text-nowrap"
+                                    type="button">show definition</button>
+                            </div>
+                        </div>
                     </div>
                     <div id="definitionsEditor" class="editor-host definitions-editor-host"
                         aria-label="Definitions JSON editor"></div>
                 </div>
             </div>
-            <div class="col-6">
+            <div class="col-6 d-flex min-h-0">
                 <div class="editor-card">
                     <div class="editor-heading">
-                        <span>columns</span>
+                        <span id="showSelectedJsonId">selected content</span>
                         <span class="text-secondary small">json</span>
                     </div>
                     <div id="columnsEditorId" class="editor-host" aria-label="Data JSON editor"></div>
