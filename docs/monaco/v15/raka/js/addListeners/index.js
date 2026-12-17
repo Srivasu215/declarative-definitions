@@ -107,12 +107,31 @@ const copySelectedJsonButton = (editorInstances) => {
     });
 };
 
+const openSpecBaseButton = (editorInstances) => {
+    const openButton = document.getElementById("openSpecBaseButtonId");
+    if (!openButton) return;
+
+    openButton.addEventListener("click", () => {
+        try {
+            const selectedJson = JSON.parse(editorInstances?.selectedJson?.getValue() || "{}");
+            const baseFromSpec = selectedJson?.baseFromSpec?.trim();
+            if (!baseFromSpec) return;
+
+            const url = `https://keshavsoft.github.io/declarative-spec-base/monaco/v6/raka/?mainKey=${encodeURIComponent(baseFromSpec)}`;
+            window.open(url, "_blank", "noopener");
+        } catch (error) {
+            console.error(error);
+        }
+    });
+};
+
 const startFunc = (editorInstances) => {
 
     showSubKeysButton(editorInstances);
     showDefinitionsButton(editorInstances);
     copyHeadingLabelButton();
     copySelectedJsonButton(editorInstances);
+    openSpecBaseButton(editorInstances);
 };
 
 export default startFunc;
