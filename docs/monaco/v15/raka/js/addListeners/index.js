@@ -69,10 +69,44 @@ const showDefinitionsButton = (editorInstances) => {
     });
 };
 
+const copyToClipboard = async (text, targetEl, feedbackText = "Copied!") => {
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
+
+    if (targetEl) {
+        const originalText = targetEl.textContent;
+        targetEl.textContent = feedbackText;
+        setTimeout(() => {
+            targetEl.textContent = originalText;
+        }, 1200);
+    }
+};
+
+const copyHeadingLabelButton = () => {
+    const labelEl = document.getElementById("showSelectedJsonId");
+    if (!labelEl) return;
+
+    labelEl.addEventListener("click", () => {
+        copyToClipboard(labelEl.textContent.trim(), labelEl);
+    });
+};
+
+const copySelectedJsonButton = (editorInstances) => {
+    const copyButton = document.getElementById("copySelectedJsonButtonId");
+    if (!copyButton) return;
+
+    copyButton.addEventListener("click", () => {
+        const value = editorInstances?.selectedJson?.getValue();
+        copyToClipboard(value, copyButton);
+    });
+};
+
 const startFunc = (editorInstances) => {
 
     showSubKeysButton(editorInstances);
     showDefinitionsButton(editorInstances);
+    copyHeadingLabelButton();
+    copySelectedJsonButton(editorInstances);
 };
 
 export default startFunc;
