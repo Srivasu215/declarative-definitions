@@ -434,7 +434,7 @@
       "instructions-type": [
         {
           "type": "single",
-          "key": "buildHeaderNavItemTemplateResponsive"
+          "key": "buildHeaderNavItemsResponsive"
         }
       ]
     }
