@@ -1,3 +1,5 @@
+import instructionTypeButtons from './instructionTypeButtons/index.js';
+
 const showSubKeys = (inDefinition) => {
     const keys = Object.keys(inDefinition);
 
@@ -132,6 +134,7 @@ const startFunc = (editorInstances) => {
     copyHeadingLabelButton();
     copySelectedJsonButton(editorInstances);
     openSpecBaseButton(editorInstances);
+    instructionTypeButtons(editorInstances);
 };
 
 export default startFunc;

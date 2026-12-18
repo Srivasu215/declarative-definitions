@@ -23,13 +23,38 @@ body {
 
 .editor-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem 0.75rem;
     min-height: 62px;
-    padding: 0.8rem 1rem;
+    padding: 0.7rem 1rem;
     border-bottom: 1px solid #e7ebf0;
     font-size: 1rem;
     font-weight: 600;
+}
+
+.instruction-type-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    line-height: 1.2;
+}
+
+.instruction-type-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 999px;
+    background: rgb(13 110 253 / 10%);
+}
+
+.instruction-type-btn.is-multi .instruction-type-badge {
+    background: rgb(111 66 193 / 12%);
 }
 
 .editor-subtitle {
